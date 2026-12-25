@@ -131,7 +131,7 @@ footer{padding-block:0 26px;font-size:13px;color:var(--soft)}
 <footer class="w">Sites de fans indépendants. DOFUS appartient à Ankama, World of Warcraft à Blizzard Entertainment. <a href="https://mezusky.github.io/passe-mondes/vie-privee.html">Vie privée du compte</a></footer>
 
 
-<script src="contenu.js?v=3"></script>
+<script src="contenu.js?v=4"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ext='target="_blank" rel="noopener"';
@@ -143,7 +143,7 @@ const API='https://passe-mondes.mezusky.workers.dev/api/boss';
 const CAT=U.flatMap(u=>u.c.map(c=>({...c,u}))),SITES=CAT.flatMap(c=>c.s.map(s=>({s,c}))).concat(MOI.map(s=>({s,c:null}))),site=i=>SITES.find(x=>x.s[1]==i);
 const court=u=>u.id=='wow'?'WoW':'DOFUS',calme=matchMedia('(prefers-reduced-motion:reduce)').matches,yt=i=>'https://www.youtube.com/watch?v='+encodeURIComponent(i);
 const mode=s=>Object.values(MODES).flat().find(m=>m[2]==s[3]),cls=s=>mode(s)?.[3]||(s[1]=='mt'?'love':'pmo');
-const im=(i,n='',c='')=>`<span class="im ${n}"${c?` data-c="${c}"`:''}><img src="${/^http/.test(i)?i:`img/${i}.webp`}" alt=""></span>`,imv=v=>im(LOCAL.has(v[1])?'y-'+v[1]:`https://i.ytimg.com/vi/${encodeURIComponent(v[1])}/hqdefault.jpg`,'n');
+const im=(i,n='',c='')=>`<span class="im ${n}"${c?` data-c="${c}"`:''}><img src="${/^http/.test(i)?i:`img/${i}.webp?v=4`}" alt=""></span>`,imv=v=>im(LOCAL.has(v[1])?'y-'+v[1]:`https://i.ytimg.com/vi/${encodeURIComponent(v[1])}/hqdefault.jpg`,'n');
 const va=s=>s[1][1]=='-'?'Voir la vidéo':s[1]=='pm'?'Jouer':s[1]=='mt'?'Faire le test':'Aller sur '+s[0];
 const lit=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ecrit=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let st={h:'accueil',acc:1,jx:1,det:false,m:{dofus:0,wow:0},boss:null,moi:null,fav:JSON.parse(lit('mz-sites')||'[]')},avant='',haut={};
