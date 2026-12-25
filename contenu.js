@@ -59,8 +59,8 @@ const U=[
   ['Forever Add-ons','addons','https://wowforeveraddons.com/','Forever','Anglais','Ce qui marche sur Forever',['Les addons rangés par usage et par classe','Leur compatibilité avec Forever','Un guide d\'installation'],'Le site est en anglais.','tu cherches un addon pour un besoin précis.'],
   ['CurseForge','curseforge-f','https://www.curseforge.com/wow','Forever','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Questie, Details! et Auctionator y sont','Une application qui les met à jour'],'Vérifie que « Forever » est bien écrit dans les versions de l\'addon.','tu sais déjà quel addon tu veux.'],
   ['CurseForge','curseforge','https://www.curseforge.com/wow','Retail','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Details!, RareScanner et Auctionator y sont','Une application qui les met à jour'],'Le site est en anglais.','tu veux installer ou mettre à jour tes addons.']]}]}];
-/* Colle ici l'adresse de ta fiche Chrome Web Store. Tant que c'est vide, le bouton affiche « Bientôt » */
-const EXTENSION='';
+/* Colle ici l'adresse de ta fiche Chrome Web Store. Si c'est vide, le bouton affiche « Bientôt » */
+const EXTENSION='https://chromewebstore.google.com/detail/mezusky/fkjkfnndmphbkacfjgolifngcpeogkne';
 const MOI=[
  ['Passe-Mondes','pm','https://mezusky.github.io/passe-mondes/','Mon jeu','Gratuit','Un seul boss, toute la commu contre lui',['30 attaques pour faire mal au boss','Un héros à faire grandir et du butin à gagner','Gratuit, rien à installer'],'Il y a aussi des boss surprises pendant mes lives.','tu veux jouer deux minutes avec la commu.'],
  ['Mon type','mt','https://mezusky.github.io/montype/','Mon quiz','Gratuit','L\'amour est aveugle. Visiblement, pas toi.',['Tu choisis tes critères','Tu regardes l\'amphi se vider','Tu vois combien de personnes correspondent en France'],'C\'est une estimation pour rire, faite avec des statistiques publiques.','tu veux savoir si tu es trop difficile.'],
