@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezusky, le hub</title>
 <meta name="description" content="Les meilleurs sites de joueurs DOFUS et World of Warcraft, réunis au même endroit et comparés par Mezusky.">
-<meta property="og:title" content="Mezusky, les meilleurs sites de joueurs"><meta property="og:description" content="DOFUS et World of Warcraft : à quoi sert chaque site, et lequel choisir."><meta property="og:image" content="https://mezusky.github.io/img/partage.jpg?v=2"><meta property="og:url" content="https://mezusky.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Mezusky, les meilleurs sites de joueurs"><meta property="og:description" content="DOFUS et World of Warcraft : à quoi sert chaque site, et lequel choisir."><meta property="og:image" content="https://mezusky.github.io/img/partage.jpg?v=3"><meta property="og:url" content="https://mezusky.github.io/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,11 +34,10 @@ header{position:sticky;top:0;z-index:20;background:#12141bf2}header::after{conte
 <header><div class="w top"><a class="logo" href="#accueil" aria-label="Accueil de Mezusky"><img class="lm" src="img/xt-logo.webp?v=2" alt=""><img src="img/mezusky.webp" alt="Mezusky"></a><nav id="nav" aria-label="Menu"></nav><div class="ch" id="ch"></div></div></header>
 
 <style>
-/* Logo animé : le fond se dévoile en tournant, les deux moitiés du M glissent le long de la coupe et s'emboîtent, puis l'image d'origine prend la place */
-.lg{position:relative;display:block;width:var(--t,118px);aspect-ratio:1;flex:none}.lg i,.lg img{position:absolute;inset:0;width:100%;height:100%}.lg i,.lg .lf{border-radius:22%}
-.lg i{background:url(img/logo-fond.webp) 0/100%;-webkit-mask:conic-gradient(from 216deg,#000 var(--a),#0000 0);mask:conic-gradient(from 216deg,#000 var(--a),#0000 0)}
+/* Logo animé : l'anneau se trace, les deux moitiés du M (avec leur relief) glissent le long de la coupe et s'emboîtent */
+.lg{position:relative;display:block;width:var(--t,118px);aspect-ratio:1;flex:none}.lg img{position:absolute;inset:0;width:100%;height:100%}
+.lg i{position:absolute;inset:10.5%;border-radius:50%;background:conic-gradient(#fc4272,#f81d9a 30deg,#da1574 60deg,#f21b1f 90deg,#ffa60f 120deg,#27d6a5 150deg,#0691fa 180deg,#0051de 240deg,#01b5ea 270deg,#a4d767 300deg,#ff9e5d 330deg,#fc4272);-webkit-mask:radial-gradient(closest-side,#0000 91%,#000 92%),conic-gradient(from 216deg,#000 var(--a),#0000 0);-webkit-mask-composite:source-in;mask:radial-gradient(closest-side,#0000 91%,#000 92%) intersect,conic-gradient(from 216deg,#000 var(--a),#0000 0)}
 .joue .lg i{animation:tr 1.15s .1s cubic-bezier(.6,0,.2,1) backwards}.joue .g1{animation:g1 .8s .55s cubic-bezier(.2,.9,.25,1) backwards}.joue .g2{animation:g2 .8s .55s cubic-bezier(.2,.9,.25,1) backwards}
-.joue .lf{animation:lf 1.36s step-end backwards}@keyframes lf{from{opacity:0}}
 @keyframes tr{from{--a:0deg}}@keyframes g1{from{transform:translate(28.75%,-36.25%);opacity:0}}@keyframes g2{from{transform:translate(-28.75%,36.25%);opacity:0}}
 /* Image d'un site, avec le ruban de sa couleur dans le coin comme sur tes miniatures */
 .im{position:relative;display:block;overflow:hidden;border-radius:8px;aspect-ratio:16/9;background:var(--up);transition:box-shadow .2s,transform .3s}.im img{height:100%}.im::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--c) 15px,#0000 15.6px)}.im.n::after{display:none}
@@ -151,7 +150,7 @@ const lit=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ecrit=(k
 let st={h:'accueil',acc:1,jx:1,det:false,m:{dofus:0,wow:0},boss:null,moi:null,fav:JSON.parse(lit('mz-sites')||'[]')},avant='',haut={};
 const I={yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.5a3 3 0 0 0-2.3-2.7C17.700 5.300 12 5.300 12 5.300s-5.700 0-7.700.5A3 3 0 0 0 2 8.500a30 30 0 0 0 0 7 3 3 0 0 0 2.300 2.700c2 .5 7.700.5 7.700.5s5.700 0 7.700-.5a3 3 0 0 0 2.300-2.700 30 30 0 0 0 0-7zM10 15V9l5.200 3z"/></svg>',tw:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2 3 6v13h5v3h3l3-3h4l4-4V2zm15.500 12-2.500 2.500h-4.500l-3 3v-3H6V4h14zM16.500 7.500v5h-2v-5zm-5 0v5h-2v-5z"/></svg>'};
 const deux=`<a class="btn yt" href="${RES[0][1]}" ${ext}>${I.yt}YouTube</a><a class="btn tw" href="${RES[1][1]}" ${ext}>${I.tw}Twitch</a>`;
-const logo=()=>`<button class="lg" data-rejoue aria-label="Rejouer l'animation du logo"><i></i><img class="g1" src="img/logo-g1.webp" alt=""><img class="g2" src="img/logo-g2.webp" alt=""><img class="lf" src="img/logo.webp" alt=""></button>`;
+const logo=()=>`<button class="lg" data-rejoue aria-label="Rejouer l'animation du logo"><i></i><img class="g1" src="img/logo-g1.webp" alt=""><img class="g2" src="img/logo-g2.webp" alt=""></button>`;
 const guides=()=>`<div class="cl">${GUIDES.map(g=>`<a style="--k:${g[2]}" href="${yt(g[1])}" ${ext}>${g[0]}</a>`).join('')}</div>`;
 
 /* ---------- Accueil ---------- */
