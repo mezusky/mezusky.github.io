@@ -131,7 +131,7 @@ footer{padding-block:0 26px;font-size:13px;color:var(--soft)}
 <footer class="w">Sites de fans indépendants. DOFUS appartient à Ankama, World of Warcraft à Blizzard Entertainment. <a href="https://mezusky.github.io/passe-mondes/vie-privee.html">Vie privée du compte</a></footer>
 
 
-<script src="contenu.js"></script>
+<script src="contenu.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ext='target="_blank" rel="noopener"';
@@ -158,7 +158,7 @@ const accueil=()=>{const fl=(u,d)=>`<div class="fs ${u} ${d<0?'r':''}">${PHARES[
  const T='Les meilleurs sites de joueurs, réunis au même endroit',P='Je trie les sites de la communauté DOFUS et WoW, et je te dis à quoi sert chacun. Tu trouves aussi ici mes jeux et mes vidéos.',boutons='<div class="bj"><a class="btn dofus" href="#dofus">Sites DOFUS</a><a class="btn wow" href="#wow">Sites WoW</a></div>',res=`<div class="res">${RES.slice(2).map(r=>`<a href="${r[1]}" ${ext}>${r[0]}</a>`).join('')}<a href="#chaine">Ma chaîne</a></div>`,a=st.acc;
  const flot=()=>`<div class="he">${fl('dofus',1)}<div class="ce">${logo()}<h1>${T}</h1><p>${P}</p>${boutons}${res}</div>${fl('wow',-1)}</div>`;
  return `<div class="w ac a${a}">${flot()}
- <div class="de">${U.map(u=>`<section class="un ${u.id}"><h2><a href="#${u.id}">${E(u.n)}</a><span>${MODES[u.id].map(m=>`<a class="${m[3]}" style="color:var(--c)" href="#${m[0]}">${m[1]}</a>`).join('')}</span></h2><ul>${u.c.map(c=>`<li><a href="#${c.id}">${im({'dofus-stuffs':'dofusbook','wow-builds':'foreverera'}[c.id]||c.s[0][1])}<div><h3>${E(c.n)}</h3><p>${c.s.slice(0,2).map(s=>E(s[0])).join(', ')}${c.s.length>2?'…':''}</p></div></a></li>`).join('')}</ul></section>`).join('')}</div>
+ <div class="de">${U.map(u=>`<section class="un ${u.id}"><h2><a href="#${u.id}">${E(u.n)}</a><span>${MODES[u.id].map(m=>`<a class="${m[3]}" style="color:var(--c)" href="#${m[0]}">${m[1]}</a>`).join('')}</span></h2><ul>${u.c.map(c=>`<li><a href="#${c.id}">${im({'dofus-stuffs':'dofusbook','wow-builds':'foreverera'}[c.id]||c.s[0][1])}<div><h3>${E(c.n)}</h3><p>${[...new Set(c.s.map(s=>E(s[0])))].slice(0,2).join(', ')}${new Set(c.s.map(s=>s[0])).size>2?'…':''}</p></div></a></li>`).join('')}</ul></section>`).join('')}</div>
  <div class="tr">${MOI.map(s=>`<a class="${cls(s)}" href="#site-${s[1]}">${im(s[1],'n',s[1])}<h3>${E(s[0])}</h3><p>${E(s[5])}</p></a>`).join('')}<a href="${yt(VID[0][1])}" ${ext} style="--c:#ff6b72">${imv(VID[0])}<h3>Ma dernière vidéo</h3><p>${E(VID[0][0])}</p></a></div></div>`};
 
 /* ---------- Encart de droite : discret, lié au jeu et au mode de la page ---------- */
