@@ -54,7 +54,7 @@ a:hover>.im{box-shadow:0 0 0 2px var(--c);transform:translateY(-2px)}
 .joue .fs a{animation:fl 1.1s var(--d) cubic-bezier(.2,.85,.2,1) backwards}@keyframes fl{from{transform:translate(var(--x),40px) scale(.6);opacity:0}}
 .de{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;padding-block:6px 26px}.un h2{display:flex;align-items:baseline;gap:12px;color:var(--c);padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:8px}.un h2 a{text-decoration:none}.un h2 a:hover{text-decoration:underline;text-underline-offset:4px}.un h2 span{margin-left:auto;display:flex;gap:14px;font:500 14px Barlow,sans-serif}.un h2 span a{padding-block:4px}
 .un ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}.un li a{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;padding:6px;margin-left:-6px;border-radius:9px;text-decoration:none}.un li a:hover{background:var(--up)}.un li a:hover .im{transform:none;box-shadow:none}.un li .im{border-radius:6px}.un li .im::after{background:linear-gradient(135deg,var(--c) 9px,#0000 9.6px)}.un li p{font-size:13px;line-height:1.35;color:var(--soft)}.un li a:hover h3{color:var(--c)}
-.tr{display:grid;grid-template-columns:1fr 1fr 300px;gap:18px 26px;padding-block:20px 30px;border-top:1px solid var(--line)}.tr>*{text-decoration:none}.tr .im{aspect-ratio:1.92}.tr h3{margin-top:9px}.tr a:hover h3{color:var(--c)}.tr p{font-size:14px;color:var(--soft)}
+.tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;padding-block:20px 30px;border-top:1px solid var(--line)}.tr>*{text-decoration:none}.tr .im{aspect-ratio:1.92}.tr h3{margin-top:9px}.tr a:hover h3{color:var(--c)}.tr p{font-size:14px;color:var(--soft)}
 @media(max-width:1040px){.he{grid-template-columns:1fr 1fr;gap:18px}.ce{grid-column:1/-1;order:-1}.fs{height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fs a{position:static;width:auto;translate:none;font-size:13px}.tr{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.he{grid-template-columns:minmax(0,1fr);padding-top:16px;--t:104px}.ce h1{font-size:27px}.de{grid-template-columns:minmax(0,1fr)}.tr{gap:18px 14px}.un ul{gap:2px 8px}.un li a{grid-template-columns:62px minmax(0,1fr);gap:10px}.un li p{display:none}.un h2 span a{padding-block:10px}}
 
@@ -71,7 +71,6 @@ a:hover>.im{box-shadow:0 0 0 2px var(--c);transform:translateY(-2px)}
 @media(max-width:1040px){.a1 .he{min-height:calc(100svh - 106px);align-content:center}.a1 .fs a:nth-child(2){margin-top:14px}.a1 .fs .im{animation:fz 5.5s ease-in-out infinite alternate}.a1 .fs a:nth-child(2) .im{animation-duration:6.8s;animation-delay:-3s}.a1 .fs a:nth-child(3) .im{animation-duration:6.2s;animation-delay:-5s}
 .ac .un ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.ac .un li a{grid-template-columns:minmax(0,1fr);gap:9px;padding:0;margin:0}.ac .un li p{display:none}.un h2 a{min-height:44px;display:inline-flex;align-items:center}.ac .un h2{padding-bottom:2px}}
 @media(min-width:761px) and (max-width:1040px){.a1 .he{min-height:min(700px,calc(100svh - 56px))}.top{height:60px}.ch .btn,.ch .ic,.ch .lk{min-height:44px}.ch .ic{width:44px}}
-@media(max-width:760px){.ac .tr>:last-child{grid-column:1/-1;display:grid;grid-template-columns:46% minmax(0,1fr);gap:2px 14px;align-content:center}.ac .tr>:last-child .im{grid-row:1/3;aspect-ratio:16/9}.ac .tr>:last-child h3{margin:0;align-self:end}}
 @media(max-width:385px){.ch .btn{width:44px;padding:0;font-size:0;gap:0}.ch .btn svg{width:20px;height:20px}}
 @media(max-height:480px) and (max-width:1040px){.a1 .he{min-height:0;padding-top:18px;--t:84px}}
 
@@ -79,6 +78,7 @@ a:hover>.im{box-shadow:0 0 0 2px var(--c);transform:translateY(-2px)}
 .pa{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:44px;padding-block:20px 34px}
 .ra{display:grid;gap:20px;align-content:start;padding-left:22px;border-left:1px solid var(--line);font-size:14px}.ra h2{font-size:15px;color:var(--soft);font-weight:500;margin-bottom:7px}.ra a{text-decoration:none}.ra .vi b{display:block;font-weight:500;line-height:1.35;margin-top:7px;font-size:14px}.ra .vi:hover b{text-decoration:underline;text-underline-offset:3px}.ra p{color:var(--soft)}.so{display:flex;gap:8px;margin-top:9px}.so .btn{flex:1;min-height:36px;padding:0 8px;font-size:14px}
 .cl{display:flex;flex-wrap:wrap;gap:0 14px}.cl a{display:inline-flex;align-items:center;min-height:30px;font-weight:500;color:var(--k)}.cl a:hover{text-decoration:underline;text-underline-offset:3px}
+.xt{display:grid;grid-template-columns:44px minmax(0,1fr);gap:11px;align-items:center;margin-top:12px;padding:11px 12px;border-radius:9px;background:#13241f;border:1px solid #28493d;text-decoration:none;font-size:14px;line-height:1.35;color:var(--soft)}.xt:hover{border-color:var(--c)}.xt img{width:44px;border-radius:9px}.xt b{display:block;font-weight:600;font-size:15px;color:var(--ink)}.bt{display:inline-block;padding:10px 16px;border:1px dashed var(--c);border-radius:7px;color:var(--c);font-weight:600}
 .gm{display:block;padding:0 0 12px;border-radius:9px;overflow:hidden;background:#1f1a2e;border:1px solid #3a2f57}.gm:hover{border-color:var(--pm)}.gm>img{aspect-ratio:2.5;object-position:50% 20%}.gm>*:not(img){margin-inline:12px}.gm h2{font-size:17px;font-weight:600;color:var(--ink);margin-top:9px;margin-bottom:1px}.gm em{display:inline-block;margin-top:7px;font-style:normal;font-weight:600;color:var(--pm)}.gm:hover em{text-decoration:underline;text-underline-offset:3px}
 .ba{height:5px;border-radius:3px;background:var(--line);margin:7px 0 10px;overflow:hidden}.ba i{display:block;height:100%;background:#e2433f}
 @media(max-width:980px){.pa{grid-template-columns:minmax(0,1fr);gap:28px}.ra{padding:22px 0 0;border:0;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.cl a{min-height:40px}.so .btn{min-height:44px}}
@@ -133,7 +133,7 @@ footer{padding-block:0 26px;font-size:13px;color:var(--soft)}
 <footer class="w">Sites de fans indépendants. DOFUS appartient à Ankama, World of Warcraft à Blizzard Entertainment. <a href="https://mezusky.github.io/passe-mondes/vie-privee.html">Vie privée du compte</a></footer>
 
 
-<script src="contenu.js?v=4"></script>
+<script src="contenu.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),ext='target="_blank" rel="noopener"';
@@ -144,9 +144,9 @@ const API='https://passe-mondes.mezusky.workers.dev/api/boss';
 
 const CAT=U.flatMap(u=>u.c.map(c=>({...c,u}))),SITES=CAT.flatMap(c=>c.s.map(s=>({s,c}))).concat(MOI.map(s=>({s,c:null}))),site=i=>SITES.find(x=>x.s[1]==i);
 const court=u=>u.id=='wow'?'WoW':'DOFUS',calme=matchMedia('(prefers-reduced-motion:reduce)').matches,yt=i=>'https://www.youtube.com/watch?v='+encodeURIComponent(i);
-const mode=s=>Object.values(MODES).flat().find(m=>m[2]==s[3]),cls=s=>mode(s)?.[3]||(s[1]=='mt'?'love':'pmo');
+const mode=s=>Object.values(MODES).flat().find(m=>m[2]==s[3]),cls=s=>mode(s)?.[3]||(s[1]=='mt'?'love':s[1]=='xt'?'d3':'pmo');
 const im=(i,n='',c='')=>`<span class="im ${n}"${c?` data-c="${c}"`:''}><img src="${/^http/.test(i)?i:`img/${i}.webp?v=4`}" alt=""></span>`,imv=v=>im(LOCAL.has(v[1])?'y-'+v[1]:`https://i.ytimg.com/vi/${encodeURIComponent(v[1])}/hqdefault.jpg`,'n');
-const va=s=>s[1][1]=='-'?'Voir la vidéo':s[1]=='pm'?'Jouer':s[1]=='mt'?'Faire le test':'Aller sur '+s[0];
+const va=s=>s[1][1]=='-'?'Voir la vidéo':s[1]=='pm'?'Jouer':s[1]=='mt'?'Faire le test':s[1]=='xt'?'Ajouter à Chrome':'Aller sur '+s[0];
 const lit=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ecrit=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let st={h:'accueil',acc:1,jx:1,det:false,m:{dofus:0,wow:0},boss:null,moi:null,fav:JSON.parse(lit('mz-sites')||'[]')},avant='',haut={};
 const I={yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.5a3 3 0 0 0-2.3-2.7C17.700 5.300 12 5.300 12 5.300s-5.700 0-7.700.5A3 3 0 0 0 2 8.500a30 30 0 0 0 0 7 3 3 0 0 0 2.300 2.700c2 .5 7.700.5 7.700.5s5.700 0 7.700-.5a3 3 0 0 0 2.300-2.700 30 30 0 0 0 0-7zM10 15V9l5.200 3z"/></svg>',tw:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 2 3 6v13h5v3h3l3-3h4l4-4V2zm15.500 12-2.500 2.500h-4.500l-3 3v-3H6V4h14zM16.500 7.500v5h-2v-5zm-5 0v5h-2v-5z"/></svg>'};
@@ -165,7 +165,7 @@ const accueil=()=>{const fl=(u,d)=>`<div class="fs ${u} ${d<0?'r':''}">${PHARES[
 
 /* ---------- Encart de droite : discret, lié au jeu et au mode de la page ---------- */
 const encart=(u,m='',sans='')=>{const v=VID.find(v=>v[2]==u)||VID[0],b=st.boss;return `<aside class="ra"><section><h2>Ma dernière vidéo${u?u=='wow'?' WoW':' DOFUS':''}</h2><a class="vi" href="${yt(v[1])}" ${ext}>${imv(v)}<b>${E(v[0])}</b></a></section>${m=='Forever'?`<section><h2>Mes guides 1-60, Forever</h2>${guides()}</section>`:''}
-${sans=='pm'?'':`<a class="gm pmo" href="#site-pm"><img src="img/pm-h.webp" alt=""><h2>Passe-Mondes</h2><p>Mon jeu gratuit : toute la commu contre un boss.</p>${b?`<div class="ba"><i style="width:${Math.max(0,b.hp)/b.hpMax*100}%"></i></div><p>En ce moment : ${E(b.name)}</p>`:''}<em>Découvrir le jeu</em></a>`}</aside>`};
+${sans=='pm'?'':`<a class="gm pmo" href="#site-pm"><img src="img/pm-h.webp" alt=""><h2>Passe-Mondes</h2><p>Mon jeu gratuit : toute la commu contre un boss.</p>${b?`<div class="ba"><i style="width:${Math.max(0,b.hp)/b.hpMax*100}%"></i></div><p>En ce moment : ${E(b.name)}</p>`:''}<em>Découvrir le jeu</em></a>`}${sans=='xt'?'':`<a class="xt d3" href="#site-xt"><img src="img/xt-logo.webp" alt=""><span><b>Protège ton compte</b>Mon extension bloque les faux sites Ankama et Blizzard.</span></a>`}</aside>`};
 
 /* ---------- Un jeu, un mode : toutes les catégories, ou une seule déjà comparée ---------- */
 const adr=(c,k)=>c.id+(k?'-'+MODES[c.id.split('-')[0]][k][0].split('-')[1]:'');
@@ -178,7 +178,7 @@ const univers=(u,k,seul)=>{const M=MODES[u.id],m=M[k],L=u.c.map(c=>({...c,l:c.s.
 
 /* ---------- Un site ---------- */
 const page=({s,c})=>{const l=c?c.s.filter(x=>x[3]==s[3]):[],m=c&&mode(s);return `<div class="w pa ${cls(s)}"><div>${c?`<nav class="fil" aria-label="Sites comparables"><a href="#${adr(c,MODES[c.u.id].indexOf(m))}">${E(m[1])}, ${E(c.n)}</a>${l.length>1?l.map(x=>`<a href="#site-${x[1]}"${x==s?' aria-current="page"':''}><img src="img/${x[1]}.webp" alt="">${E(x[0])}</a>`).join(''):''}</nav>`:''}
-<div class="pg">${im(s[1],c?'':'n',s[1])}<div><h1>${E(s[0])}</h1><p class="l">${E(s[5])}</p><p class="t">${E(s[3])}, ${E(s[4]).toLowerCase()}</p><a class="btn" href="${E(s[2])}" ${ext}${s[1]=='pm'?' style="--c:var(--d3)"':''}>${E(va(s))}</a>${c?` <button style="margin-left:6px" class="btn b" data-fav="${s[1]}" aria-pressed="${st.fav.includes(s[1])}">${st.fav.includes(s[1])?'Dans mes sites':'Garder ce site'}</button>`:''}</div></div>
+<div class="pg">${im(s[1],c?'':'n',s[1])}<div><h1>${E(s[0])}</h1><p class="l">${E(s[5])}</p><p class="t">${E(s[3])}, ${E(s[4]).toLowerCase()}</p>${s[2]?`<a class="btn" href="${E(s[2])}" ${ext}${s[1]=='pm'?' style="--c:var(--d3)"':''}>${E(va(s))}</a>`:'<p class="bt">Bientôt sur le Chrome Web Store</p>'}${c?` <button style="margin-left:6px" class="btn b" data-fav="${s[1]}" aria-pressed="${st.fav.includes(s[1])}">${st.fav.includes(s[1])?'Dans mes sites':'Garder ce site'}</button>`:''}</div></div>
 <div class="tz"><section><h2>Ses forces</h2><ul>${s[6].map(f=>`<li>${E(f)}</li>`).join('')}</ul></section><section><h2>À savoir</h2><p>${E(s[7])}</p></section><section><h2>Prends-le si…</h2><p>${E(s[8])}</p></section></div>${s[1]=='pm'?`<div class="ob" role="img" aria-label="Quelques objets à gagner dans le jeu">${['couronne','boule_a_neige','grimoire_miaoulin','eclat_temps','chapeau_cabosse','bague_glacon','banane_givree','phare_petuel'].map(o=>`<img src="img/o-${o}.webp" alt="">`).join('')}</div>`:''}</div>${encart(c?c.u.id:'',s[3],s[1])}</div>`};
 
 /* ---------- Ma chaîne ---------- */
@@ -236,7 +236,7 @@ const pageProp=()=>`<div class="w prop"><div><h1>Proposer un site</h1><p class="
 const trouve=h=>{for(const u of U){const k=MODES[u.id].findIndex(m=>m[0]==h);if(k>=0)return{u,k};for(const c of u.c)for(let k=0;k<2;k++)if(adr(c,k)==h){if(!c.s.some(s=>s[3]==MODES[u.id][k][2]))k=1-k;return{u,k,c}}}};
 const PAGES={proposer:()=>pageProp(),chaine:()=>chaine(),creations,compte};
 const barre=t=>{const p=$('pro');if(!p)return;const L=t?['jx','Page de jeu :',[['1','A. Une catégorie'],['2','B. Quatre portes']]]:st.h=='accueil'?['acc','Accueil :',[['1','1. Plein écran'],['2','2. Aéré']]]:null;p.hidden=!L;if(L)p.innerHTML=`<span>${L[1]}</span>`+L[2].map(([k,n])=>`<button data-${L[0]}="${k}" aria-pressed="${st[L[0]]==k}">${n}</button>`).join('')};
-function menu(){const h=st.h,x=h.startsWith('site-')&&site(h.slice(5)),t=trouve(h),cu=t?t.u.id:x&&x.c?x.c.u.id:h,n=2,moi=['site-pm','site-mt'].includes(cu),on=i=>i==cu||i=='creations'&&n==2&&moi||i=='univers'&&n==3&&(moi||cu=='chaine')?' aria-current="page"':'';
+function menu(){const h=st.h,x=h.startsWith('site-')&&site(h.slice(5)),t=trouve(h),cu=t?t.u.id:x&&x.c?x.c.u.id:h,n=2,moi=['site-pm','site-mt','site-xt'].includes(cu),on=i=>i==cu||i=='creations'&&n==2&&moi||i=='univers'&&n==3&&(moi||cu=='chaine')?' aria-current="page"':'';
  const petit=matchMedia('(max-width:760px)').matches,ch=[n==3?'univers':'chaine',n==3?'Mon univers':'Ma chaîne','cha'];
  $('nav').innerHTML=[['dofus','DOFUS','dofus'],['wow','WoW','wow'],...(n==1?[['site-pm','Passe-Mondes','pmo'],['site-mt','Mon type','love']]:n==2?[['creations','Mes créations','pmo']]:[]),...(petit?[ch]:[])].map(([i,t,k])=>`<a class="${k}" href="#${i}"${k=='cha'?' style="--c:#ff6b72"':''}${on(i)}>${t}</a>`).join('');
  $('ch').innerHTML=`<a class="lk" href="#${ch[0]}"${on(ch[0])}>${ch[1]}</a>${deux}<a class="ic" href="#compte" aria-label="${st.moi?'Mon compte, '+E(st.moi.pseudo):'Me connecter'}"${on('compte')}${st.moi?` style="background-image:url(img/heros/${st.moi.hero=='fille'?'fille':'garcon'}-${Math.min(4,(st.moi.tier||0)+1)}.webp)"`:''}>${st.moi?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9zm0 2c-4.400 0-8 2.300-8 5.200V21h16v-1.800c0-2.900-3.600-5.200-8-5.200z"/></svg>'}</a>`;
