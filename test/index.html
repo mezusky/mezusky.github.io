@@ -481,8 +481,8 @@ const commun=o=>o.j!='dofus'&&/^(Monture|Titre)$/.test(o.t),a3=()=>ESP.persos.so
 const de=(o,P)=>!P?ESP.jeux[o.j=='dofus'?'dofus':'wow']:o.j==JO[P.j]&&(o.perso==P.id||!o.perso&&(P.j!='dofus-retro'||!a3()));
 const RET=['Dofus Cawotte','Dofus Kaliptus','Dofus Émeraude','Dofus Pourpre','Dofus Turquoise','Dofus Ocre','Dofus Ivoire','Dofus Ébène','Dofus Vulbis'];
 let TD=null,TL=null,TR=null,ORN={};const aiD=o=>ESP.obj.find(x=>x.j==o.j&&x.n==o.n&&x.e=='ai'&&de(x,AP()));
-const chL=(j,t,f)=>base(j).then(B=>{if(B){f(B.filter(o=>o.t==t));if(st.h=='mon-espace'&&!$('dl').open)redes()}});
-const chargeL=()=>{chL('wow','Légendaire',L=>TL=L);chL('retail','Légendaire',L=>TR=L)};
+const chL=(j,t,f)=>base(j).then(B=>{if(!B){CLL=0;return}{f(B.filter(o=>o.t==t));if(st.h=='mon-espace'&&!$('dl').open)redes()}});
+let CLL=0;const chargeL=()=>{if(CLL)return;CLL=1;chL('wow','Légendaire',L=>TL=L);chL('retail','Légendaire',L=>TR=L)};
 fetch('objets/orn.json').then(r=>r.json()).then(j=>{ORN=j;if(st.h=='mon-espace'&&!$('dl').open)redes()}).catch(()=>{});
 const rangee=(L,l,t)=>`<section><h2>${t}<span>${L.filter(aiD).length} sur ${L.length}</span></h2><div class="dfs">${L.map((o,k)=>`<button data-e="df" data-l="${l}" data-k="${k}" aria-pressed="${!!aiD(o)}" title="${E(o.n)}" aria-label="${E(o.n)}">${pic(o)}</button>`).join('')}</div></section>`;
 const chargeD=()=>base('dofus').then(B=>{if(B&&!TD){TD=B.filter(o=>o.t=='Dofus').sort((a,b)=>a.l-b.l||a.s.localeCompare(b.s));if(st.h=='mon-espace'&&!$('dl').open)redes()}});
