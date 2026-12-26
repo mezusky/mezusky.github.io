@@ -118,4 +118,4 @@ const BESOINS={
  "curseforge": "Télécharge tes addons"
 };
 /* La question en bas de « Mon espace » */
-const VOTE=['Suivre toute ma collection','Importer mes persos WoW','Partager ma page'];
+const VOTE=['Un décor qui grandit avec mes objets','Suivre toute ma collection','Partager ma page'];
