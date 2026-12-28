@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="reprise.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mezusky : les meilleurs sites DOFUS et WoW, réunis au même endroit</title>
 <meta name="description" content="Trouve le bon site pour DOFUS 3, DOFUS Rétro, WoW Forever et Retail : skins, stuffs, quêtes, builds, addons. Et garde ton perso et tes objets dans ton espace.">
@@ -843,7 +843,7 @@ const chaine=(plus='')=>`<div class="w" style="--c:#ff6b72">${plus}<div class="c
 /* ---------- Mes créations et compte ---------- */
 const mezusky=()=>`<div class="w mz"><h1>Mezusky</h1><p class="soft">Ce que je crée, mes vidéos et mes lives.</p><div class="cx">${MOI.map(s=>`<a class="${cls(s)}" href="#site-${s[1]}">${im(s[1],'n',s[1])}<h2>${E(s[0])}</h2><p>${E(s[5])}</p></a>`).join('')}</div></div>${chaine()}`;
 /* Le compte Mezusky : Passe-Mondes et l'extension s'y rattachent (même serveur, même héros). APERCU sert seulement à la maquette */
-const APERCU=false,PM='https://mezusky.github.io/passe-mondes/',SRV=API.replace('/api/boss',''),TW='ei4c84n5iuo1v7bmnsw2mj9xzavib0',DC='1583970164842561678';
+const APERCU=false,PM=location.origin+'/passe-mondes/',SRV=API.replace('/api/boss',''),TW='ei4c84n5iuo1v7bmnsw2mj9xzavib0',DC='1583970164842561678';
 const EXEMPLE={pseudo:'Aventurier 1234',hero:'garcon',tier:1,tierName:'Exemple',level:12,xp:640,xpNext:1000,runes:250,linked:{discord:true}};
 const jeton=()=>lit('guilde_token'),oublie=()=>{try{localStorage.removeItem('guilde_token')}catch(e){}};
 async function srv(p,b){const t=jeton(),x=await fetch(SRV+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:b?JSON.stringify(b):undefined}),j=await x.json().catch(()=>({}));if(!x.ok){const e=new Error(j.error||'Le serveur ne répond pas. Réessaie dans un instant.');e.status=x.status;throw e}return j}
