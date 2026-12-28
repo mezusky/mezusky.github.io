@@ -30,7 +30,6 @@ const U=[
   ['Dofus Retro Tools','retrotools','https://dofusretrotools.com/','Rétro','Français','La carte interactive de Rétro',['Monstres, donjons, zaaps et ressources sur une carte','Le suivi de la quête Ocre','Ta collection de cartes TTG'],'Seulement pour Rétro.','tu veux savoir où aller sur Rétro.'],
   ['Solomonk','solomonk','https://solomonk.fr/fr/','Rétro','Français','Le bestiaire de Rétro',['Les monstres et leurs chances de drop','Équipements, sorts, maisons et enclos','Une carte du monde'],'Certaines chances de drop sont estimées, le site le dit lui-même. Il y a de la pub.','tu cherches quel monstre donne une ressource.']]},
  {id:'dofus-kamas',n:"Gagner des kamas",i:'Vérifie que ça rapporte avant de te lancer.',s:[
-  ['Geneka','geneka','https://geneka.net/','DOFUS 3','Français','La forgemagie sans surprise',['Des milliers d\'essais de forgemagie simulés','Les métiers et les drops calculés aussi','Gratuit, et sans compte pour tester'],'Ce sont des estimations : en jeu, la chance reste la chance.','tu hésites à te lancer dans une forgemagie.'],
   ['KamaMaster','kamamaster','https://kamamaster.fr/','DOFUS 3','Français','Quoi briser sur ton serveur',['Un classement des objets à briser','Le coût pour monter un métier','La marge des crafts de ressources'],'Certains gains affichés sont irréalistes : vérifie toujours les prix en hôtel de vente. Il y a de la pub.','tu veux gagner des kamas avec le brisage.'],
   ['Monifus','monifus','https://monifus.fr/','DOFUS 3','Français','Ton carnet d\'achat et revente',['Ton profit et ta marge calculés','La taxe de l\'hôtel de vente comprise','Gratuit et sans pub'],'Il faut un compte, et c\'est toi qui notes tes achats.','tu fais de l\'achat-revente.']]}]},
 {id:'wow',n:'World of Warcraft',c:[
@@ -95,7 +94,6 @@ const BESOINS={
  "dofusdb": "Trouve où tombe un objet",
  "retrotools": "Repère-toi sur la carte",
  "solomonk": "Trouve quel monstre donne quoi",
- "geneka": "Teste une forgemagie avant",
  "kamamaster": "Choisis quoi briser",
  "monifus": "Suis tes achats et reventes",
  "wowhead-f": "Cherche n'importe quelle info",
