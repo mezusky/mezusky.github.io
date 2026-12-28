@@ -55,7 +55,6 @@ const U=[
   ['Undermine Exchange','undermine-f','https://undermine.exchange/','Forever','Français','L\'hôtel des ventes en mieux',['Les prix de chaque objet','Des graphiques pour suivre les prix','Le même site pour Retail'],'Certains filtres sont réservés aux abonnés Patreon.','tu joues aussi à Retail et tu veux un seul outil.'],
   ['Undermine Exchange','undermine','https://undermine.exchange/','Retail','Français','L\'hôtel des ventes en mieux',['Les prix de chaque objet','Des graphiques pour suivre les prix','Le prix du jeton WoW'],'Certains filtres sont réservés aux abonnés Patreon.','tu veux surveiller un objet avant d\'acheter.']]},
  {id:'wow-addons',n:"Installer des addons",i:'Ce qu\'il faut installer, et ce qui marche vraiment sur Forever.',s:[
-  ['Mes 19 addons','v-addons','https://youtu.be/Oabw2tkk2zk','Forever','Français','Ma sélection en vidéo',['19 addons que je conseille','Choisis pour WoW Forever','Tout est montré en vidéo'],'Une vidéo ne se met pas à jour : vérifie la version des addons.','tu préfères qu\'on te montre.'],
   ['Forever Add-ons','addons','https://wowforeveraddons.com/','Forever','Anglais','Ce qui marche sur Forever',['Les addons rangés par usage et par classe','Leur compatibilité avec Forever','Un guide d\'installation'],'Le site est en anglais.','tu cherches un addon pour un besoin précis.'],
   ['CurseForge','curseforge-f','https://www.curseforge.com/wow','Forever','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Questie, Details! et Auctionator y sont','Une application qui les met à jour'],'Vérifie que « Forever » est bien écrit dans les versions de l\'addon.','tu sais déjà quel addon tu veux.'],
   ['CurseForge','curseforge','https://www.curseforge.com/wow','Retail','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Details!, RareScanner et Auctionator y sont','Une application qui les met à jour'],'Le site est en anglais.','tu veux installer ou mettre à jour tes addons.']]}]}];
@@ -112,7 +111,6 @@ const BESOINS={
  "ahledger": "Suis le prix d'un objet",
  "undermine-f": "Surveille l'hôtel des ventes",
  "undermine": "Surveille l'hôtel des ventes",
- "v-addons": "Découvre les addons en vidéo",
  "addons": "Trouve un addon par besoin",
  "curseforge-f": "Télécharge tes addons",
  "curseforge": "Télécharge tes addons"
