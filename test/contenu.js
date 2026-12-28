@@ -19,6 +19,7 @@ const U=[
  {id:'dofus-quetes',n:"Faire une quête",i:'Pour ne plus rester bloqué.',s:[
   ['Dofus pour les Noobs','dpln','https://www.dofuspourlesnoobs.com/','DOFUS 3','Français','Tout expliqué pas à pas',['Quêtes et donjons étape par étape','Un outil pour les chasses au trésor','Le site DOFUS le plus visité : 4,8 millions de visites en novembre 2026'],'Il y a de la pub sur le site.','tu es bloqué sur une quête ou un boss.'],
   ['Ganymède','ganymede','https://ganymede-app.com/','DOFUS 3','Français','Le guide par-dessus ton jeu',['Du niveau 1 à 200, jusqu\'au dernier Dofus','Une fenêtre qui reste sur le jeu, étape par étape','Déjà 182 000 téléchargements'],'Le plus confortable est l\'application, à installer sur ordinateur.','tu ne veux plus changer de fenêtre à chaque quête.'],
+   ['Nokazu','nokazu','https://nokazu.com/','DOFUS 3','Français','Coche tout ce que tu as fini',['11 965 objectifs à cocher : succès, Dofus, donjons','Tes stats, à comparer avec tes amis','À jour de la 3.8, et 17 087 membres'],'Il faut un compte, et tout cocher soi-même au début.','tu veux savoir ce qu\'il te reste à faire.'],
   ['Dotrofus','dotrofus','https://www.dotrofus.com/','Rétro','Français','Les quêtes de Rétro expliquées',['Un tutoriel pour chaque quête','Les donjons et leurs boss','Un suivi de tes quêtes, avec un compte'],'Le site date de 2019 et bouge peu.','tu bloques sur une quête Rétro.']]},
  {id:'dofus-combats',n:"Préparer un combat",i:'Sache ce qui t\'attend avant de lancer le combat.',s:[
   ['DoFensive','dofensive','https://dofensive.com/fr','DOFUS 3','Français','Tous les sorts des monstres',['5 204 monstres et 133 donjons','Ce que fait chaque sort ennemi','Un calculateur de dégâts à côté'],'Il affichait encore les données de la 3.7 à notre passage.','tu prépares un boss qui te résiste.'],
@@ -75,8 +76,8 @@ const PHARES={dofus:['dpln','ganymede','barbofus'],wow:['wowhead-f','warcraftmap
 
 /* Ce que le joueur veut faire, écrit au-dessus de chaque site. Clé : le nom de l'image du site */
 const BESOINS={
- "barbofus": "Trouve une idée de skin",
- "dofusteam": "Essaie un skin sur ton perso",
+ "barbofus": "Pioche une idée dans 106 000 skins",
+ "dofusteam": "Essaie un objet avant de l'acheter",
  "retroskin": "Essaie tous les objets",
  "teckium": "Fais une image de ton perso",
  "dofusbook": "Construis ton stuff toi-même",
@@ -84,6 +85,7 @@ const BESOINS={
  "dofusroom": "Prépare un combat précis",
  "dofusbookretro": "Construis ton stuff toi-même",
  "abrakbook": "Suis toute ta progression",
+ "nokazu": "Vois ce qu'il te reste à faire",
  "dpln": "Débloque une quête ou un donjon",
  "ganymede": "Suis un guide sans quitter le jeu",
  "dotrofus": "Fais une quête pas à pas",
