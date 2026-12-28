@@ -8,17 +8,17 @@ const U=[
  {id:'dofus-cosmetiques',n:"Choisir un skin",i:'Essaie un skin avant de dépenser tes kamas.',s:[
   ['Barbofus','barbofus','https://barbofus.com/fr','DOFUS 3','Français','La plus grande galerie de skins',['Plus de 106 000 skins postés par des joueurs','Le Skinator, pour créer le tien','Un concours de skins'],'Ici, on parle de looks, pas de stats.','tu cherches une idée déjà toute faite.'],
   ['DofusTeam','dofusteam','https://www.dofusteam.fr/skin-builder','DOFUS 3','Français','Essaie un look avant de l\'acheter',['Ton perso en grand, dans 290 poses','Corps, visage, couleurs, objets et monture','L\'image de ton look à enregistrer'],'C\'est pour DOFUS 3. Sur Rétro, prends Rétroskin.','tu veux voir un cosmétique porté avant de le payer.'],
-  ['Rétroskin','retroskin','https://xixou.io/retroskin/','Rétro','Français','Le plus complet pour Rétro',['1 338 objets, uniquement de Rétro','Familiers et montures compris','Ton perso vu sous huit angles'],'Rien pour DOFUS 3 : c\'est 100 % Rétro.','tu joues sur Rétro et tu veux tout essayer.'],
-  ['Teckium','teckium','https://teckium.fr/skins-retro/','Rétro','Français','Rapide, sans compte',['Aucun compte à créer','Ton perso placé sur une vraie carte du jeu','Un lien à partager et l\'image à télécharger'],'Certains objets n\'ont pas de nom, juste un numéro.','tu veux une image de ton perso Rétro en une minute.']]},
+  ['Rétroskin','retroskin','https://xixou.io/retroskin/','Rétro','Français','Le plus complet pour Rétro',['1 338 objets, uniquement de Rétro','Familiers et montures compris','Ton perso vu sous huit angles'],'Rien pour DOFUS 3 : c\'est 100 % Rétro.','tu joues sur Rétro et tu veux tout essayer.']]},
  {id:'dofus-stuffs',n:"Trouver un stuff",i:'Copie un stuff qui marche, ou fabrique le tien.',s:[
   ['DofusBook','dofusbook','https://www.dofusbook.net/fr/','DOFUS 3','Français','Le créateur de stuff classique',['Ton stuff avec ses stats et ses dégâts','Le Stuffminator, pour comparer deux stuffs','Le Cacminator, pour trouver la meilleure arme'],'Il y a de la pub sur le site.','tu aimes construire et comparer toi-même.'],
   ['Huzounet','huzounet','https://huzounet.fr/','DOFUS 3','Français','Des stuffs prêts à jouer',['1 947 stuffs PvM et PvP','Des guides à côté','Les monstres et le marché'],'C\'est fait pour copier un stuff, plus que pour le construire.','tu veux un stuff qui marche sans te prendre la tête.'],
   ['DofusRoom','dofusroom','https://www.dofusroom.com/','DOFUS 3','Français','Dégâts et lignes de vue',['Les lignes de vue testées sur les cartes','Les dégâts de tes sorts','Un optimiseur de combos'],'L\'optimiseur est encore en bêta, et il y a de la pub.','tu prépares du Kolizéum ou un donjon précis.'],
-  ['DofusBook Rétro','dofusbookretro','https://retro.dofusbook.net/','Rétro','Français','DofusBook, version Rétro',['La même prise en main que DofusBook','Les objets de Rétro','La comparaison de stuffs et la recherche d\'arme'],'Il y a de la pub sur le site.','tu connais déjà DofusBook.'],
-  ['Abrak Book','abrakbook','https://abrakbook.com/','Rétro','Français','Un carnet Rétro complet',['Un atelier de stuff avec la forgemagie','Une fiche publique à envoyer à ta guilde','Drop, métiers et quête Ocre au même endroit'],'Seulement pour Rétro.','tu veux un seul site pour toute ta progression Rétro.']]},
+  ['DofusBook Rétro','dofusbookretro','https://retro.dofusbook.net/','Rétro','Français','DofusBook, version Rétro',['La même prise en main que DofusBook','Les objets de Rétro','La comparaison de stuffs et la recherche d\'arme'],'Il y a de la pub sur le site.','tu connais déjà DofusBook.']]},
  {id:'dofus-quetes',n:"Faire une quête",i:'Pour ne plus rester bloqué.',s:[
   ['Dofus pour les Noobs','dpln','https://www.dofuspourlesnoobs.com/','DOFUS 3','Français','Tout expliqué pas à pas',['Quêtes et donjons étape par étape','Un outil pour les chasses au trésor','Le site DOFUS le plus visité : 4,8 millions de visites en novembre 2026'],'Il y a de la pub sur le site.','tu es bloqué sur une quête ou un boss.'],
   ['Ganymède','ganymede','https://ganymede-app.com/','DOFUS 3','Français','Le guide par-dessus ton jeu',['Du niveau 1 à 200, jusqu\'au dernier Dofus','Une fenêtre qui reste sur le jeu, étape par étape','Déjà 182 000 téléchargements'],'Le plus confortable est l\'application, à installer sur ordinateur.','tu ne veux plus changer de fenêtre à chaque quête.'],
+  ['DofusGuide','dofusguide','https://dofusguide.fr/','DOFUS 3','Français','Le guide et l\'overlay, affiliés à Ankama',['Un guide principal du niveau 1 à 200, étape par étape','13 outils : succès, métiers, chasse au trésor, Almanax','Déjà 171 000 téléchargements'],'C\'est une application à installer, sur Windows, macOS ou Linux.','tu veux ton guide et tes outils au même endroit.'],
+  ['Tougli','tougli','https://tougli.barbofus.com/','DOFUS 3','Français','Les guides de Barbofus, à cocher',['Des guides pour chaque Dofus, à cocher au fur et à mesure','Une petite fenêtre qui reste sur le jeu, sans rien installer','Tes avis de recherche et tes archimonstres suivis à part'],'Sans compte, tu suis un seul perso. Un compte Barbofus en suit plusieurs.','tu veux cocher tes étapes depuis ton navigateur.'],
    ['Nokazu','nokazu','https://nokazu.com/','DOFUS 3','Français','Coche tout ce que tu as fini',['11 965 objectifs à cocher : succès, Dofus, donjons','Tes stats, à comparer avec tes amis','À jour de la 3.8, et 17 087 membres'],'Il faut un compte, et tout cocher soi-même au début.','tu veux savoir ce qu\'il te reste à faire.'],
   ['Dotrofus','dotrofus','https://www.dotrofus.com/','Rétro','Français','Les quêtes de Rétro expliquées',['Un tutoriel pour chaque quête','Les donjons et leurs boss','Un suivi de tes quêtes, avec un compte'],'Le site date de 2019 et bouge peu.','tu bloques sur une quête Rétro.']]},
  {id:'dofus-combats',n:"Préparer un combat",i:'Sache ce qui t\'attend avant de lancer le combat.',s:[
@@ -27,10 +27,11 @@ const U=[
   ['Metamob','metamob-r','https://www.metamob.fr/','Rétro','Français','L\'échange de monstres',['Pour la quête du Dofus Ocre, sur Rétro aussi','Trouve qui a le monstre qui te manque','Propose tes doubles en échange'],'C\'est de l\'échange entre joueurs : tout dépend de qui est sur ton serveur.','tu avances le Dofus Ocre sur Rétro.']]},
  {id:'dofus-encyclo',n:"Chercher un objet",i:'Où trouver quoi, et avec quelles chances.',s:[
   ['DofusDB','dofusdb','https://dofusdb.fr/fr/','DOFUS 3','Français','L\'encyclopédie et la carte',['Objets, monstres, quêtes et succès','L\'Almanax du jour et la chasse au trésor','La carte des ressources'],'C\'est une base de données, pas un guide.','tu cherches où trouver un objet.'],
+  ['Teckium','teckium','https://teckium.fr/dofus-3/','DOFUS 3','Français','Une boîte à outils gratuite',['37 outils pour DOFUS 3, sans compte','La chasse au trésor et l\'Almanax','Une encyclopédie et les 2 777 succès'],'Il y a de la pub sur le site.','tu cherches un petit outil précis.'],
   ['Dofus Retro Tools','retrotools','https://dofusretrotools.com/','Rétro','Français','La carte interactive de Rétro',['Monstres, donjons, zaaps et ressources sur une carte','Le suivi de la quête Ocre','Ta collection de cartes TTG'],'Seulement pour Rétro.','tu veux savoir où aller sur Rétro.'],
-  ['Solomonk','solomonk','https://solomonk.fr/fr/','Rétro','Français','Le bestiaire de Rétro',['Les monstres et leurs chances de drop','Équipements, sorts, maisons et enclos','Une carte du monde'],'Certaines chances de drop sont estimées, le site le dit lui-même. Il y a de la pub.','tu cherches quel monstre donne une ressource.']]},
+  ['Solomonk','solomonk','https://solomonk.fr/fr/','Rétro','Français','Le bestiaire de Rétro',['Les monstres et leurs chances de drop','Équipements, sorts, maisons et enclos','Une carte du monde'],'Certaines chances de drop sont estimées, le site le dit lui-même. Il y a de la pub.','tu cherches quel monstre donne une ressource.'],
+  ['Teckium','teckium-r','https://teckium.fr/retro/','Rétro','Français','Une boîte à outils gratuite',['35 outils pour Rétro, sans compte','Les placements sur les cartes de combat','Le prix des paquets de cartes, par serveur'],'Il y a de la pub sur le site.','tu cherches un petit outil précis.']]},
  {id:'dofus-kamas',n:"Gagner des kamas",i:'Vérifie que ça rapporte avant de te lancer.',s:[
-  ['KamaMaster','kamamaster','https://kamamaster.fr/','DOFUS 3','Français','Quoi briser sur ton serveur',['Un classement des objets à briser','Le coût pour monter un métier','La marge des crafts de ressources'],'Certains gains affichés sont irréalistes : vérifie toujours les prix en hôtel de vente. Il y a de la pub.','tu veux gagner des kamas avec le brisage.'],
   ['Monifus','monifus','https://monifus.fr/','DOFUS 3','Français','Ton carnet d\'achat et revente',['Ton profit et ta marge calculés','La taxe de l\'hôtel de vente comprise','Gratuit et sans pub'],'Il faut un compte, et c\'est toi qui notes tes achats.','tu fais de l\'achat-revente.']]}]},
 {id:'wow',n:'World of Warcraft',c:[
  {id:'wow-guides',n:"Trouver une info",i:'La réponse à presque toutes tes questions.',s:[
@@ -42,6 +43,7 @@ const U=[
   ['Warcraft Maps','warcraftmaps','https://warcraftmaps.com/transmog','Forever','Anglais','Des tenues en 3D',['119 tenues prêtes et 145 ensembles complets','À voir en 3D, triées par classe','L\'endroit où tombe chaque pièce'],'La page des tenues est en anglais.','tu veux un look précis sur Forever.'],
   ['Hall of Mogs','hallofmogs','https://hallofmogs.com/','Retail','Anglais','Les looks des joueurs',['Des looks postés par des joueurs','Un filtre par classe ou type d\'armure','Les pièces de chaque tenue'],'Le site est en anglais.','tu cherches de l\'inspiration pour Retail.']]},
  {id:'wow-builds',n:"Faire un build",i:'Ta BiS, tes talents et ton build.',s:[
+  ['Mobalytics','mobalytics','https://mobalytics.gg/wow-forever','Forever','Anglais','Les guides de classe des gros joueurs',['Un guide 1-60 pour chaque classe','Les listes d\'équipement et un calculateur de talents','Des guides écrits par la guilde Progress'],'Le site est entièrement en anglais, et il y a beaucoup de pub.','tu veux le guide complet de ta classe.'],
   ['ForeverSpec','foreverspec','https://foreverspec.com/fr/','Forever','Français','Un build pour chaque spé',['Les 27 spécialisations','Un planificateur de talents niveau par niveau','Des guides de raid'],'Le guide de montée de niveau est encore en bêta.','tu veux un build à suivre de A à Z.'],
   ['The Forever Era','foreverera','https://theforeverera.com/fr/','Forever','Français','Le meilleur équipement par niveau',['L\'équipement par classe, spé et niveau','Une carte interactive','Tout ce qui change par rapport à Classic'],'Une partie du butin de raid attend encore d\'être vérifiée en jeu.','tu montes de niveau et tu veux savoir quoi garder.'],
   ['Raidbots','raidbots','https://www.raidbots.com/simbot','Retail','Anglais','Simule ton perso',['Compare ton équipement','Trouve la meilleure pièce à aller chercher','Estime tes dégâts'],'En gratuit, il y a une file d\'attente. Premium permet de la passer.','tu hésites entre deux objets sur Retail.'],
@@ -55,7 +57,6 @@ const U=[
   ['Undermine Exchange','undermine-f','https://undermine.exchange/','Forever','Français','L\'hôtel des ventes en mieux',['Les prix de chaque objet','Des graphiques pour suivre les prix','Le même site pour Retail'],'Certains filtres sont réservés aux abonnés Patreon.','tu joues aussi à Retail et tu veux un seul outil.'],
   ['Undermine Exchange','undermine','https://undermine.exchange/','Retail','Français','L\'hôtel des ventes en mieux',['Les prix de chaque objet','Des graphiques pour suivre les prix','Le prix du jeton WoW'],'Certains filtres sont réservés aux abonnés Patreon.','tu veux surveiller un objet avant d\'acheter.']]},
  {id:'wow-addons',n:"Installer des addons",i:'Ce qu\'il faut installer, et ce qui marche vraiment sur Forever.',s:[
-  ['Forever Add-ons','addons','https://wowforeveraddons.com/','Forever','Anglais','Ce qui marche sur Forever',['Les addons rangés par usage et par classe','Leur compatibilité avec Forever','Un guide d\'installation'],'Le site est en anglais.','tu cherches un addon pour un besoin précis.'],
   ['CurseForge','curseforge-f','https://www.curseforge.com/wow','Forever','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Questie, Details! et Auctionator y sont','Une application qui les met à jour'],'Vérifie que « Forever » est bien écrit dans les versions de l\'addon.','tu sais déjà quel addon tu veux.'],
   ['CurseForge','curseforge','https://www.curseforge.com/wow','Retail','Anglais','Là où on télécharge les addons',['Plus de 55 000 projets pour WoW','Details!, RareScanner et Auctionator y sont','Une application qui les met à jour'],'Le site est en anglais.','tu veux installer ou mettre à jour tes addons.']]}]}];
 /* Colle ici l'adresse de ta fiche Chrome Web Store. Si c'est vide, le bouton affiche « Bientôt » */
@@ -70,30 +71,31 @@ const VID=[["Le nouveau directeur de DOFUS a un PLAN : bonne nouvelle ou MAUVAIS
 /* Tes guides de classe 1-60, dans la couleur de chaque classe */
 const GUIDES=[['Guerrier','8oogOsBk2qg','#c69b6d'],['Paladin','v0UNXW0LBrg','#f48cba'],['Chasseur','U9cwYAppaDU','#aad372'],['Voleur','JGaFROYtN4w','#fff468'],['Prêtre','PKzCaWymdAU','#ffffff'],['Mage','vvN8bKvXhYE','#3fc7eb'],['Démoniste','g-Cq3gKzlEI','#a3a4f5'],['Druide','Erq2mybHrIQ','#ff9338']];
 /* Les six sites qui flottent sur l'accueil : trois DOFUS à gauche, trois WoW à droite */
-const PHARES={dofus:['dpln','ganymede','barbofus'],wow:['wowhead-f','warcraftmaps','icyveins']};
+const PHARES={dofus:['dpln','ganymede','barbofus'],wow:['wowhead-f','mobalytics','warcraftlogs-f']};
 
 /* Ce que le joueur veut faire, écrit au-dessus de chaque site. Clé : le nom de l'image du site */
 const BESOINS={
  "barbofus": "Pioche une idée dans 106 000 skins",
  "dofusteam": "Essaie un objet avant de l'acheter",
  "retroskin": "Essaie tous les objets",
- "teckium": "Fais une image de ton perso",
  "dofusbook": "Construis ton stuff toi-même",
  "huzounet": "Copie un stuff qui marche",
  "dofusroom": "Prépare un combat précis",
  "dofusbookretro": "Construis ton stuff toi-même",
- "abrakbook": "Suis toute ta progression",
  "nokazu": "Vois ce qu'il te reste à faire",
  "dpln": "Débloque une quête ou un donjon",
  "ganymede": "Suis un guide sans quitter le jeu",
+ "dofusguide": "Suis un guide et tes outils en jeu",
+ "tougli": "Coche les étapes de chaque Dofus",
  "dotrofus": "Fais une quête pas à pas",
  "dofensive": "Connais les sorts d'un monstre",
  "metamob": "Échange tes monstres pour l'Ocre",
  "metamob-r": "Échange tes monstres pour l'Ocre",
  "dofusdb": "Trouve où tombe un objet",
+ "teckium": "Pioche un outil gratuit",
+ "teckium-r": "Pioche un outil gratuit",
  "retrotools": "Repère-toi sur la carte",
  "solomonk": "Trouve quel monstre donne quoi",
- "kamamaster": "Choisis quoi briser",
  "monifus": "Suis tes achats et reventes",
  "wowhead-f": "Cherche n'importe quelle info",
  "foreverdb": "Fouille les objets et les talents",
@@ -101,6 +103,7 @@ const BESOINS={
  "icyveins": "Apprends à jouer ta classe",
  "warcraftmaps": "Trouve une tenue complète",
  "hallofmogs": "Inspire-toi des joueurs",
+ "mobalytics": "Suis le guide de ta classe",
  "foreverspec": "Suis un build complet",
  "foreverera": "Choisis ton équipement par niveau",
  "raidbots": "Simule ton perso",
@@ -111,9 +114,14 @@ const BESOINS={
  "ahledger": "Suis le prix d'un objet",
  "undermine-f": "Surveille l'hôtel des ventes",
  "undermine": "Surveille l'hôtel des ventes",
- "addons": "Trouve un addon par besoin",
  "curseforge-f": "Télécharge tes addons",
  "curseforge": "Télécharge tes addons"
 };
+/* Les incontournables de chaque version, dans l'ordre : c'est ici qu'on choisit les sites mis en avant */
+const TOP={
+ d3:['dpln','dofusdb','dofusbook','huzounet','barbofus','metamob','ganymede','dofusguide'],
+ retro:['dotrofus','solomonk','dofusbookretro','metamob-r'],
+ forever:['wowhead-f','curseforge-f','warcraftlogs-f','mobalytics','foreverdb'],
+ retail:['wowhead','raiderio','warcraftlogs','icyveins','murlok','raidbots','curseforge']};
 /* La question en bas de « Mon espace » */
 const VOTE=['Un décor qui grandit avec mes objets','Suivre toute ma collection','Partager ma page'];
