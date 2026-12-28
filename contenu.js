@@ -26,8 +26,7 @@ const U=[
   ['Metamob','metamob','https://www.metamob.fr/','DOFUS 3','Français','L\'échange de monstres',['Pour la quête du Dofus Ocre','Trouve qui a le monstre qui te manque','Propose tes doubles en échange'],'C\'est de l\'échange entre joueurs : tout dépend de qui est sur ton serveur.','tu avances le Dofus Ocre.'],
   ['Metamob','metamob-r','https://www.metamob.fr/','Rétro','Français','L\'échange de monstres',['Pour la quête du Dofus Ocre, sur Rétro aussi','Trouve qui a le monstre qui te manque','Propose tes doubles en échange'],'C\'est de l\'échange entre joueurs : tout dépend de qui est sur ton serveur.','tu avances le Dofus Ocre sur Rétro.']]},
  {id:'dofus-encyclo',n:"Chercher un objet",i:'Où trouver quoi, et avec quelles chances.',s:[
-  ['DofusDB','dofusdb','https://dofusdb.fr/fr/','DOFUS 3','Français','L\'encyclopédie et la carte',['Objets, monstres, quêtes et succès','L\'Almanax du jour et la chasse au trésor','La carte des ressources'],'C\'est une base de données, pas un guide.','tu cherches où trouver un objet.'],
-  ['Teckium','teckium','https://teckium.fr/dofus-3/','DOFUS 3','Français','Une boîte à outils gratuite',['37 outils pour DOFUS 3, sans compte','La chasse au trésor et l\'Almanax','Une encyclopédie et les 2 777 succès'],'Il y a de la pub sur le site.','tu cherches un petit outil précis.'],
+  ['Teckium','teckium','https://teckium.fr/dofus-3/','DOFUS 3','Français','L\'encyclopédie et ses outils',['18 458 objets et 2 465 monstres, avec les taux de drop','L\'Almanax, les donjons et les archimonstres','37 outils gratuits, sans compte'],'Il y a de la pub sur le site.','tu cherches où trouver un objet, ou un petit outil précis.'],
   ['Dofus Retro Tools','retrotools','https://dofusretrotools.com/','Rétro','Français','La carte interactive de Rétro',['Monstres, donjons, zaaps et ressources sur une carte','Le suivi de la quête Ocre','Ta collection de cartes TTG'],'Seulement pour Rétro.','tu veux savoir où aller sur Rétro.'],
   ['Solomonk','solomonk','https://solomonk.fr/fr/','Rétro','Français','Le bestiaire de Rétro',['Les monstres et leurs chances de drop','Équipements, sorts, maisons et enclos','Une carte du monde'],'Certaines chances de drop sont estimées, le site le dit lui-même. Il y a de la pub.','tu cherches quel monstre donne une ressource.'],
   ['Teckium','teckium-r','https://teckium.fr/retro/','Rétro','Français','Une boîte à outils gratuite',['35 outils pour Rétro, sans compte','Les placements sur les cartes de combat','Le prix des paquets de cartes, par serveur'],'Il y a de la pub sur le site.','tu cherches un petit outil précis.']]},
@@ -91,8 +90,7 @@ const BESOINS={
  "dofensive": "Connais les sorts d'un monstre",
  "metamob": "Échange tes monstres pour l'Ocre",
  "metamob-r": "Échange tes monstres pour l'Ocre",
- "dofusdb": "Trouve où tombe un objet",
- "teckium": "Pioche un outil gratuit",
+ "teckium": "Trouve où tombe un objet",
  "teckium-r": "Pioche un outil gratuit",
  "retrotools": "Repère-toi sur la carte",
  "solomonk": "Trouve quel monstre donne quoi",
@@ -119,7 +117,7 @@ const BESOINS={
 };
 /* Les incontournables de chaque version, dans l'ordre : c'est ici qu'on choisit les sites mis en avant */
 const TOP={
- d3:['dpln','dofusdb','dofusbook','huzounet','barbofus','metamob','ganymede','dofusguide'],
+ d3:['dpln','teckium','dofusbook','huzounet','barbofus','metamob','ganymede','dofusguide'],
  retro:['dotrofus','solomonk','dofusbookretro','metamob-r'],
  forever:['wowhead-f','curseforge-f','warcraftlogs-f','mobalytics','foreverdb'],
  retail:['wowhead','raiderio','warcraftlogs','icyveins','murlok','raidbots','curseforge']};
