@@ -1,6 +1,6 @@
 # Mezusky, le hub
 
-Le site : https://mezusky.github.io/
+Le site : https://mezusky.com/
 
 ## Mettre à jour le site
 
