@@ -23,6 +23,10 @@
   const R = /cestmontype\.com$/.test(h) ? MT : MZ, vu = R === MT ? 'mt-repris' : 'mz-repris';
   if (!/^https:\/\/mezusky\.github\.io(\/|$)/.test(document.referrer)) return;
   try {
+    // un espace encore vide ici ne doit pas empêcher de retrouver celui de l'ancienne adresse
+    const vide = (t) => { try { const e = JSON.parse(t); return !(e.persos || []).length && !(e.obj || []).length; } catch { return true; } };
+    const G0 = JSON.parse(lit(m[1])), ici = localStorage.getItem('mz-espace');
+    if (R === MZ && ici !== null && typeof G0['mz-espace'] === 'string' && vide(ici) && !vide(G0['mz-espace'])) localStorage.setItem('mz-espace', G0['mz-espace']);
     if (localStorage.getItem(vu)) return;
     const G = JSON.parse(lit(m[1]));
     for (const k in G) if (R.test(k) && !PAS.test(k) && typeof G[k] === 'string' && localStorage.getItem(k) === null) localStorage.setItem(k, G[k]);
