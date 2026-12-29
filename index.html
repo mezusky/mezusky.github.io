@@ -821,11 +821,10 @@ html.pagef #dl.n #am:not(:empty){position:fixed;left:16px;right:16px;bottom:calc
 html.pagef dialog .dh h2{padding:0!important;margin:0!important;line-height:44px!important;font-size:19px!important}
 html.pagef dialog .bas .btn,html.pagef dialog .duo .btn,html.pagef dialog form>.btn{min-height:42px!important}
 
-/* 29/12 : un Dofus qu'on a est en couleur et coché, un Dofus qu'on n'a pas est gris. Même sous le doigt ou la souris */
+/* 29/12 : un Dofus qu'on a est en couleur, un Dofus qu'on n'a pas est gris. Même sous le doigt ou la souris */
 .dfs button{position:relative}.dfs .pi{transition:filter .18s,opacity .18s,transform .18s}.dfs [aria-pressed=false]:hover .pi{filter:grayscale(1) brightness(1.45)!important;opacity:.75!important}
 @media(hover:none){.dfs button:hover{background:none}.dfs [aria-pressed=false]:hover .pi{opacity:.46!important}}
 .dfs button:active .pi{transform:scale(.88)}.dfs [aria-pressed=true]:hover{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 42%,#0000),#0000)}
-.dfs button::after{content:"";position:absolute;right:calc(50% - 21px);bottom:2px;width:14px;height:14px;border-radius:50%;background:#3fcf7f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='m4 7.200 2.100 2.100L10 5.200' fill='none' stroke='%230c1710' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;box-shadow:0 0 0 2px #0e1016;transform:scale(0);opacity:0;transition:transform .2s cubic-bezier(.3,1.500,.5,1),opacity .12s;pointer-events:none}.dfs [aria-pressed=true]::after{transform:none;opacity:1}
 
 /* 29/12 : « Mes sites » devient « Favoris », de vrais raccourcis */
 #nav .rac:not(#x) .msb span{align-items:center;gap:6px;white-space:nowrap}@media(max-width:1080px){#nav .rac:not(#x) .msb span{display:inline-flex!important}}#nav .rac.vide .msb span{display:inline-flex}#nav .rac .msb span svg{display:block!important;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linejoin:round}#nav .rac:not(.vide) .msb span svg{fill:#ffc95c;stroke:#ffc95c}
