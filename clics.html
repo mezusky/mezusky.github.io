@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Clics du hub</title><link rel="icon" href="favicon.ico">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12151d;color:#e9ecf4;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:34px 0 10px}p{margin:6px 0}
+.g{color:#a3abbd;font-size:14px}a{color:#9fc3ff}
+button,input{font:inherit;color:inherit;border-radius:10px;border:1px solid #394156;background:#1c212d;padding:8px 14px}button{cursor:pointer}button:hover{background:#262d3d}
+:focus-visible{outline:2px solid #9fc3ff;outline-offset:2px}
+.pe{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}.pe button[aria-pressed=true]{background:#e9ecf4;color:#12151d;border-color:#e9ecf4}
+.to{font-size:40px;font-weight:650;line-height:1.1;margin:18px 0 0}
+.jo{display:flex;align-items:flex-end;gap:2px;height:90px;margin:18px 0 4px}.jo i{flex:1;background:#5f8fe0;border-radius:3px 3px 0 0;min-height:2px}
+.bo{display:flex;justify-content:space-between}
+ol{list-style:none;margin:0;padding:0}li{display:grid;grid-template-columns:64px 1fr auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #232938}
+li img{width:64px;height:36px;object-fit:cover;border-radius:6px;display:block}li b{font-weight:600;display:block}li u{display:block;height:5px;border-radius:3px;background:#5f8fe0;margin-top:5px;min-width:3px}
+li em{font-style:normal;font-weight:650;font-size:18px;font-variant-numeric:tabular-nums}li button{font-size:14px;padding:6px 10px}
+[hidden]{display:none!important}.ct{object-fit:contain!important}#er{color:#ff9c9c}form{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}form input{flex:1;min-width:200px}
+@media(max-width:560px){li{grid-template-columns:48px 1fr auto}li img{width:48px;height:27px}li button{grid-column:2/4;justify-self:start}}
+</style></head><body><main>
+<h1>Clics du hub</h1><p class="g">Combien de fois un visiteur a ouvert chaque site depuis mezusky.com. Des totaux, jamais qui a cliqué. <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Voir les visites dans Cloudflare</a></p>
+<p id="er" role="status"></p>
+<form id="fo" hidden><input id="k" type="password" autocomplete="off" placeholder="Ta clé admin de Passe-Mondes" aria-label="Clé admin de Passe-Mondes"><button>Ouvrir</button></form>
+<div id="z"></div>
+</main><script src="contenu.js?v=10"></script><script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>n.toLocaleString('fr-FR'),base=i=>i.replace(/-[fr]$/,'');
+const lit=k=>{try{return localStorage.getItem(k)||''}catch{return''}},ecrit=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const N={};for(const u of U)for(const c of u.c)for(const s of c.s)N[base(s[1])]??={n:s[0],i:s[1],u:u.n};
+for(const s of MOI)N[s[1]]={n:s[0],i:s[1],u:'Mes créations'};N.yt={n:'Mes vidéos YouTube',i:'mezusky',u:'Ma chaîne'};N.tw={n:'Mon Twitch',i:'mezusky',u:'Ma chaîne'};
+const P=[["Aujourd'hui",1,"aujourd'hui"],['7 jours',7,'ces 7 derniers jours'],['30 jours',30,'ces 30 derniers jours'],['Depuis le début',0,'depuis le début']];let D=null,p=2;
+const plus=(j,n)=>{const d=new Date(j+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)},jf=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+function dessine(){const [,n,txt]=P[p],deb=n?plus(D.auj,1-n):(D.l[0]?.[0]||D.auj),L=D.l.filter(x=>x[0]>=deb),S={},J={};let t=0;
+ for(const [j,s,c] of L){S[s]=(S[s]||0)+c;J[j]=(J[j]||0)+c;t+=c}
+ const R=Object.entries(S).sort((a,b)=>b[1]-a[1]),mx=R[0]?.[1]||1,Z=Object.keys(N).filter(k=>!S[k]),js=[],d1=D.l[0]?.[0]>deb?D.l[0][0]:deb;for(let j=d1;j<=D.auj;j=plus(j,1))js.push(j);const mj=Math.max(1,...Object.values(J));
+ $('z').innerHTML=`<div class="pe">${P.map((x,i)=>`<button data-p="${i}" aria-pressed="${i==p}">${x[0]}</button>`).join('')}</div><p class="to">${nf(t)}</p><p>clic${t>1?'s':''} ${txt}</p>
+ ${js.length>1&&t?`<div class="jo" role="img" aria-label="Clics par jour, du ${jf(d1)} au ${jf(D.auj)}">${js.map(j=>`<i style="height:${100*(J[j]||0)/mj}%" title="${jf(j)} : ${J[j]||0}"></i>`).join('')}</div><p class="g bo"><span>${jf(d1)}</span><span>${jf(D.auj)}</span></p>`:''}
+ ${R.length?`<h2>Les sites les plus ouverts</h2><ol>${R.map(([k,c])=>{const s=N[k]||{n:k,u:'Retiré du hub'};return`<li>${s.i?`<img src="img/${E(s.i)}.webp" alt=""${s.i=='mezusky'?' class="ct"':''}>`:'<span></span>'}<div><b>${E(s.n)}</b><span class="g">${E(s.u)}</span><u style="width:${100*c/mx}%"></u></div><em>${nf(c)}</em>${/^(DOFUS|World)/.test(s.u)?`<button data-c="${E(k)}" data-n="${c}">Copier la phrase</button>`:''}</li>`}).join('')}</ol>`:'<p class="g" style="margin-top:20px">Aucun clic sur cette période.</p>'}
+ ${Z.length?`<h2>Pas encore ouverts</h2><p class="g">${Z.map(k=>E(N[k].n)).join(', ')}</p>`:''}
+ <p class="g" style="margin-top:34px">Tes propres clics ne comptent plus sur cet appareil depuis que tu as ouvert cette page. Un même site ouvert plusieurs fois en dix minutes par la même personne compte une fois.</p>`}
+async function charge(k){$('er').textContent='';let r,j;try{r=await fetch('/api/clics',{headers:{'X-Admin-Key':k}});j=await r.json()}catch{$('er').textContent='Impossible de charger les chiffres. Vérifie ta connexion et recharge la page.';return}
+ if(!r.ok){$('fo').hidden=false;if(k)$('er').textContent=j.error;return}
+ ecrit('guilde_admin',k);ecrit('mz-pasmoi','1');$('fo').hidden=true;D=j;dessine()}
+$('fo').onsubmit=e=>{e.preventDefault();const k=$('k').value.trim();if(k)charge(k)};
+$('z').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p){p=+b.dataset.p;dessine();document.querySelector(`[data-p="${p}"]`).focus()}
+ else{const c=+b.dataset.n,x=`Le hub a envoyé ${nf(c)} visite${c>1?'s':''} vers ${N[b.dataset.c].n} ${P[p][2]}.`;try{await navigator.clipboard.writeText(x);b.textContent='Copié'}catch{prompt('Copie cette phrase :',x)}}};
+const k0=lit('guilde_admin');k0?charge(k0):$('fo').hidden=false;
+</script></body></html>

@@ -1595,6 +1595,11 @@ function va2(ev){let n=location.hash.slice(1);if(!(PAGES[n]||trouve(n)||n.starts
  const faire=()=>{st.h=n;st.modif=false;dessine(!de.startsWith('site-'));scrollTo(0,de.startsWith('site-')&&haut[n]||0);couv(id)};
  if(ev&&document.startViewTransition&&!calme&&!document.hidden){couv(id);document.startViewTransition(faire).finished.catch(()=>{}).then(()=>document.querySelectorAll('[data-c]').forEach(e=>e.style.viewTransitionName=''))}else faire()}
 addEventListener('hashchange',va2);addEventListener('hashchange',()=>{const p=$('msp');if(p.matches(':popover-open'))p.hidePopover()});
+/* Compteur de clics : on envoie seulement le nom du site ouvert, jamais qui l'ouvre (voir serveur/compteur.js) */
+{const hote=u=>{try{const x=new URL(u,location);return x.pathname.startsWith('/passe-mondes')&&x.origin==location.origin?'pm':x.hostname.replace(/^www\./,'')}catch{return''}},H={'youtube.com':'yt','youtu.be':'yt','twitch.tv':'tw'},vu={};
+ for(const {s} of SITES)if(s[2])H[hote(s[2])]??=s[1].replace(/-[fr]$/,'');
+ const compte=e=>{if(e.button>1)return;const a=e.target.closest?.('a[href]'),k=a&&H[hote(a.href)]||a&&hote(a.href)=='pm'&&'pm';if(!k||Date.now()-(vu[k]||0)<6e5||!/(^|\.)mezusky\.com$/.test(location.hostname)||lit('mz-pasmoi'))return;vu[k]=Date.now();try{fetch('/api/clic',{method:'POST',body:k,keepalive:true,credentials:'omit'}).catch(()=>{})}catch{}};
+ addEventListener('click',compte,true);addEventListener('auxclick',compte,true)}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if('rejoue'in d){const v=$('vue');v.classList.remove('joue');void v.offsetWidth;v.classList.add('joue')}
  else if(d.acc){st.acc=+d.acc;if(location.hash&&location.hash!='#accueil')location.hash='accueil';else{dessine(true);scrollTo(0,0)}}
