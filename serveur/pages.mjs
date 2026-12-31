@@ -1,0 +1,60 @@
+/* Mise en ligne : fabrique dist/ avec une vraie page HTML par adresse (voir adresses.js), le plan du site et la page 404.
+   Lancé tout seul par Cloudflare (wrangler.jsonc, « build »). Le contenu vient de contenu.js, rien à modifier ici pour ajouter un site. */
+import { readFileSync as lis, writeFileSync as ecris, rmSync, mkdirSync, readdirSync, cpSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const D = 'dist', SITE = 'https://mezusky.com', PAS = new Set([D, '.git', '.github', '.gitignore', '.assetsignore', 'wrangler.jsonc', 'README.md', 'node_modules', '.wrangler', 'serveur', 'test', 'sitemap.xml']);
+rmSync(D, { recursive: true, force: true }); mkdirSync(D);
+for (const f of readdirSync('.')) if (!PAS.has(f)) cpSync(f, `${D}/${f}`, { recursive: true });
+
+const { U, MOI, BESOINS, PUB, VID } = new Function(lis('contenu.js', 'utf8') + lis('adresses.js', 'utf8') + ';return {U,MOI,BESOINS,PUB,VID}')();
+const E = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const h8 = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10), maj = (t) => t[0].toUpperCase() + t.slice(1);
+const GRAND = { 'DOFUS 3': ['dofus', 'DOFUS 3'], Rétro: ['dofus-retro', 'DOFUS Rétro'], Forever: ['wow', 'WoW Forever'], Retail: ['wow-retail', 'WoW Retail'] };
+const VERS = { dofus: 'DOFUS 3', 'dofus-retro': 'Rétro', wow: 'Forever', 'wow-retail': 'Retail' };
+const CATS = U.flatMap((u) => u.c), TOUS = CATS.flatMap((c) => c.s.map((s) => ({ s, c }))), un = (i) => TOUS.find((x) => x.s[1] === i) || { s: MOI.find((s) => s[1] === i) };
+
+/* Le style et le code sortent de la page : chargés une fois, gardés par le navigateur, et des pages légères */
+let H = lis('index.html', 'utf8'); const css = [], js = [];
+H = H.replace(/<style>([\s\S]*?)<\/style>\n?/g, (_, t) => (css.push(t), ''));
+H = H.replace(/<script>([\s\S]*?)<\/script>/g, (_, t) => (js.push(t), js.length === 1 ? '@@JS@@' : ''));
+const CSS = css.join('\n'), JS = js.map((t) => t.trim()).join('\n;\n'), fc = `app-${h8(CSS)}.css`, fj = `app-${h8(JS)}.js`;
+mkdirSync(`${D}/app`); ecris(`${D}/app/${fc}`, CSS); ecris(`${D}/app/${fj}`, JS);
+const cv = h8(lis('contenu.js')), av = h8(lis('adresses.js'));
+const met = (a, b) => { if (typeof a === 'string' ? !H.includes(a) : !a.test(H)) throw new Error('Repère introuvable dans index.html : ' + a); H = H.replace(a, () => b); };
+met('@@JS@@', `<script src="app/${fj}"></script>`); met('</head>', `<link rel="stylesheet" href="app/${fc}">\n</head>`);
+met(/contenu\.js\?v=\d+/, `contenu.js?v=${cv}`); met(/adresses\.js\?v=\d+/, `adresses.js?v=${av}`);
+met(/<noscript>[\s\S]*?<\/noscript>/, '@@VUE@@'); met(/<title>[\s\S]*?<\/title>/, '<title>@@T@@</title>'); met(/<meta name="description" content="[^"]*">/, '<meta name="description" content="@@D@@">');
+met(/(<meta property="og:title" content=")[^"]*/, '<meta property="og:title" content="@@T@@'); met(/(<meta property="og:description" content=")[^"]*/, '<meta property="og:description" content="@@D@@');
+met(/(<meta property="og:url" content=")[^"]*/, '<meta property="og:url" content="@@U@@'); met(/<meta property="og:image" content="[^"]*"/, '<meta property="og:image" content="@@I@@"'); met(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="@@U@@">@@LD@@');
+
+/* Le texte de chaque page, lisible sans JavaScript. Le site le remplace par la même chose, en plus joli */
+const lien = (n, t) => `<a href="${PUB[n].p}">${E(t)}</a>`, dehors = (s) => (s[2] ? `<a href="${E(s[2])}" rel="noopener">Aller sur ${E(s[0])}</a>` : '');
+const fiche = (s) => `<h3>${lien('site-' + s[1], s[0])}</h3><p>${E(BESOINS[s[1]] || s[5])}</p>`;
+const compar = (n) => Object.entries(PUB).find(([, o]) => o.c && n(o));
+const vue = {
+  accueil: () => `<h1>Les meilleurs sites de joueurs DOFUS et WoW</h1><p>${E(PUB.accueil.d)}</p>` + Object.values(GRAND).map(([n, t]) => `<h2>${lien(n, t)}</h2><ul>${TOUS.filter(({ s }) => GRAND[s[3]][0] === n).map(({ s }) => `<li>${lien('site-' + s[1], s[0])} : ${E(s[5])}</li>`).join('')}</ul>`).join('') + `<p>${lien('mezusky', 'Mezusky')} ${lien('proposer', 'Proposer un site')}</p>`,
+  version: (n) => { const v = VERS[n]; return `<h1>Tu cherches quoi sur ${E(GRAND[v][1])} ?</h1><p>${E(PUB[n].d)}</p>` + CATS.filter((c) => c.s.some((s) => s[3] === v)).map((c) => { const x = compar((o) => o.c === c.id && o.v === v); return `<section><h2>${E(c.n)}</h2><p>${E(c.i)}${x ? ' ' + lien(x[0], x[1].h) : ''}</p>${c.s.filter((s) => s[3] === v).map(fiche).join('')}</section>`; }).join(''); },
+  comparer: (n) => { const o = PUB[n], c = CATS.find((x) => x.id === o.c); return `<p>${lien(GRAND[o.v][0], 'Tous les sites ' + GRAND[o.v][1])}</p><h1>${E(o.h)}</h1><p>${E(o.i)}</p>` + c.s.filter((s) => s[3] === o.v).map((s) => `<article><h2>${lien('site-' + s[1], s[0])}</h2><p>${E(s[5])}. ${E(s[4])}.</p><ul>${s[6].map((f) => `<li>${E(f)}</li>`).join('')}</ul><h3>Prends-le si…</h3><p>${E(maj(s[8]))}</p><h3>Bon à savoir</h3><p>${E(s[7])}</p><p>${dehors(s)}</p></article>`).join(''); },
+  site: (n) => { const { s, c } = un(PUB[n].s), l = c ? c.s.filter((x) => x[3] === s[3] && x !== s) : MOI.filter((x) => x !== s), x = c && compar((o) => o.c === c.id && o.v === s[3]); return `<p>${c ? lien(GRAND[s[3]][0], 'Tous les sites ' + GRAND[s[3]][1]) : lien('mezusky', 'Mezusky')}</p><h1>${E(s[0])}</h1><p>${E(s[5])}</p><p>${E(c ? GRAND[s[3]][1] : s[3])}, ${E(s[4])}</p><p>${dehors(s)}</p><h2>Ce que tu y trouves</h2><ul>${s[6].map((f) => `<li>${E(f)}</li>`).join('')}</ul><h2>Prends-le si…</h2><p>${E(maj(s[8]))}</p><h2>Bon à savoir</h2><p>${E(s[7])}</p>${l.length ? `<h2>${c ? 'Les autres sites pour le même besoin' : 'Mes autres créations'}</h2><ul>${l.map((y) => `<li>${lien('site-' + y[1], y[0])} : ${E(maj(c ? y[8] : y[5]))}</li>`).join('')}</ul>` : ''}${x ? `<p>${lien(x[0], x[1].h)}</p>` : ''}`; },
+  mezusky: () => `<h1>Mezusky</h1><p>${E(PUB.mezusky.d)}</p><ul>${MOI.map((s) => `<li>${lien('site-' + s[1], s[0])} : ${E(s[5])}</li>`).join('')}</ul><h2>Mes vidéos</h2><ul>${VID.map((v) => `<li><a href="https://www.youtube.com/watch?v=${v[1]}">${E(v[0])}</a></li>`).join('')}</ul>`,
+  proposer: () => `<h1>Proposer un site</h1><p>${E(PUB.proposer.d)}</p>`,
+};
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c')}</script>`;
+const fil = (...L) => ld({ '@type': 'BreadcrumbList', itemListElement: L.map(([n, t], i) => ({ '@type': 'ListItem', position: i + 1, name: t, item: SITE + PUB[n].p })) });
+
+const plan = [];
+for (const [n, o] of Object.entries(PUB)) {
+  const x = o.s && un(o.s), g = GRAND[o.v];
+  const v = n === 'accueil' ? vue.accueil() : VERS[n] ? vue.version(n) : o.c ? vue.comparer(n) : o.s ? vue.site(n) : vue[n]();
+  const L = n === 'accueil' ? '' : o.c ? fil(['accueil', 'Mezusky'], [g[0], g[1]], [n, o.h]) : x?.c ? fil(['accueil', 'Mezusky'], [g[0], g[1]], [n, x.s[0]]) : x ? fil(['accueil', 'Mezusky'], ['mezusky', 'Mes créations'], [n, x.s[0]]) : fil(['accueil', 'Mezusky'], [n, o.t.split(' : ')[0]]);
+  const F = { T: E(o.t), D: E(o.d), U: SITE + o.k, I: x ? `${SITE}/img/${o.s}.webp` : `${SITE}/img/partage2.jpg?v=3`, LD: L, VUE: `<div class="w">${v}</div>` };
+  let p = H.replace(/@@([A-Z]+)@@/g, (_, k) => F[k]);
+  if (n !== 'accueil') p = p.replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema\.org", "@type": "WebSite"[\s\S]*?<\/script>/, '');
+  if (n !== 'accueil') mkdirSync(D + o.p, { recursive: true });
+  ecris(`${D}${o.p}index.html`, p); if (o.k === o.p) plan.push(SITE + o.p);
+}
+plan.push(SITE + '/passe-mondes/');
+ecris(`${D}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${plan.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
+ecris(`${D}/404.html`, `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page introuvable | Mezusky</title><link rel="icon" href="/favicon.ico"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:start;gap:8px;padding:24px;background:#0e1016;color:#f1f2f6;font:18px/1.5 system-ui,sans-serif}h1{font-size:30px;font-weight:400;margin:0}p{margin:0;color:#b4bbca}nav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:14px}a{color:#fff;padding:8px 0}</style></head><body><h1>Cette page n'existe pas</h1><p>Le lien est peut-être ancien. Tu cherchais un site pour :</p><nav><a href="/dofus/">DOFUS 3</a><a href="/dofus-retro/">DOFUS Rétro</a><a href="/wow-forever/">WoW Forever</a><a href="/wow-retail/">WoW Retail</a><a href="/">Accueil</a></nav></body></html>`);
+console.log(`${plan.length} adresses, page type : ${Math.round(H.length / 1024)} Ko`);
