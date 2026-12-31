@@ -24,7 +24,7 @@ li em{text-align:right;font-style:normal;font-weight:650;font-size:18px;font-var
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>n.toLocaleString('fr-FR'),base=i=>i.replace(/-[fr]$/,'');
 const lit=k=>{try{return localStorage.getItem(k)||''}catch{return''}},ecrit=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const N={};for(const u of U)for(const c of u.c)for(const s of c.s)N[base(s[1])]??={n:s[0],i:s[1],u:u.n};
-for(const s of MOI)N[s[1]]={n:s[0],i:s[1],u:'Mes créations'};N.yt={n:'Mes vidéos YouTube',i:'mezusky',u:'Ma chaîne'};N.tw={n:'Mon Twitch',i:'mezusky',u:'Ma chaîne'};
+N.dofuslab={n:'DofusLab',i:'dofuslab',u:'DOFUS, version anglaise'};for(const s of MOI)N[s[1]]={n:s[0],i:s[1],u:'Mes créations'};N.yt={n:'Mes vidéos YouTube',i:'mezusky',u:'Ma chaîne'};N.tw={n:'Mon Twitch',i:'mezusky',u:'Ma chaîne'};
 const P=[["Aujourd'hui",1,"aujourd'hui"],['7 jours',7,'ces 7 derniers jours'],['30 jours',30,'ces 30 derniers jours'],['Depuis le début',0,'depuis le début']];let D=null,p=2;
 const plus=(j,n)=>{const d=new Date(j+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)},jf=j=>new Date(j+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
 function dessine(){const [,n,txt]=P[p],deb=n?plus(D.auj,1-n):(D.l[0]?.[0]||D.auj),L=D.l.filter(x=>x[0]>=deb),S={},J={};let t=0;

@@ -32,7 +32,7 @@ const cpt = (env) => env.COMPTEUR.get(env.COMPTEUR.idFromName('hub'));
 let NOMS = null;
 async function noms(env) { // les seuls noms acceptés : les sites présents dans contenu.js
   if (NOMS) return NOMS;
-  const t = await (await env.ASSETS.fetch('https://hub.local/contenu.js')).text();
+  const lire = async (f) => (await env.ASSETS.fetch('https://hub.local/' + f)).text(), t = (await lire('contenu.js')) + (await lire('contenu.en.js')).replace(/"/g, "'");
   return NOMS = new Set([...t.matchAll(/'([a-z0-9-]{1,30})',(?:'https:|EXTENSION)/g)].map((m) => m[1].replace(/-[fr]$/, '')).concat('yt', 'tw'));
 }
 
