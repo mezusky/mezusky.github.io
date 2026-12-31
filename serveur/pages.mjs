@@ -19,6 +19,8 @@ const AN = { ...FR, BESOINS: besEN, TOP: EN.TOP, GUIDES: [], TRADUITS: [],
 const TXA = EN.TXA, ctEN = Object.entries(AN).map(([k, v]) => `const ${k}=${JSON.stringify(v)};`).join('\n') + `\nconst TXA=${JSON.stringify(TXA)};\n`;
 const pubs = (t) => new Function(t + lis('adresses.js', 'utf8') + ';return PUB')(), PF = pubs(lis('contenu.js', 'utf8')), PE = pubs(ctEN);
 const chemins = (P) => Object.fromEntries(Object.entries(P).map(([n, o]) => [n, o.p]));
+/* Les sites qui n'existent que dans l'autre langue, pour garder les favoris en changeant de langue */
+const hors = (de, ici, l, t) => { const a = new Set(ici.U.flatMap((u) => u.c.flatMap((c) => c.s.map((s) => s[1])))); return Object.fromEntries(de.U.flatMap((u) => u.c.flatMap((c) => c.s)).filter((s) => !a.has(s[1])).map((s) => [s[1], [s[0], s[1], s[2], `${l === 'FR' ? version(s[3]) : s[3]}, ${l}`, '', t]])); };
 const plan = [];
 const E = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const h8 = (t) => createHash('sha256').update(t).digest('hex').slice(0, 10), maj = (t) => t[0].toUpperCase() + t.slice(1);
@@ -36,14 +38,14 @@ let JS = js.map((t) => t.trim()).join('\n;\n'); if (!fr) for (const [x, y] of EN
 const CSS = css.join('\n'), fc = `app-${h8(CSS)}.css`, fj = `app-${fr ? '' : 'en-'}${h8(JS)}.js`;
 mkdirSync(`${D}/app`, { recursive: true }); ecris(`${D}/app/${fc}`, CSS); ecris(`${D}/app/${fj}`, JS);
 const cf = fr ? 'contenu.js' : 'contenu.en.js', af = fr ? 'adresses.js' : 'adresses.en.js'; if (!fr) ecris(`${D}/${cf}`, ctEN);
-ecris(`${D}/${af}`, lis('adresses.js', 'utf8') + `\nconst AUTRE=${JSON.stringify({ l: fr ? 'en' : 'fr', p: chemins(X) })};\n`);
+ecris(`${D}/${af}`, lis('adresses.js', 'utf8') + `\nconst AUTRE=${JSON.stringify({ l: fr ? 'en' : 'fr', p: chemins(X) })};\nconst HORS=${JSON.stringify(hors(fr ? AN : FR, fr ? FR : AN, fr ? 'EN' : 'FR', fr ? 'En anglais' : 'In French'))};\n`);
 const cv = h8(lis(`${D}/${cf}`)), av = h8(lis(`${D}/${af}`));
 const met = (a, b) => { if (typeof a === 'string' ? !H.includes(a) : !a.test(H)) throw new Error('Repère introuvable dans index.html : ' + a); H = H.replace(a, () => b); };
 met('@@JS@@', `<script src="app/${fj}"></script>`); met('</head>', `<link rel="stylesheet" href="app/${fc}">\n</head>`);
 met(/contenu\.js\?v=\d+/, `${cf}?v=${cv}`); met(/adresses\.js\?v=\d+/, `${af}?v=${av}`);
 met(/<noscript>[\s\S]*?<\/noscript>/, '@@VUE@@'); met(/<title>[\s\S]*?<\/title>/, '<title>@@T@@</title>'); met(/<meta name="description" content="[^"]*">/, '<meta name="description" content="@@D@@">');
 met(/(<meta property="og:title" content=")[^"]*/, '<meta property="og:title" content="@@T@@'); met(/(<meta property="og:description" content=")[^"]*/, '<meta property="og:description" content="@@D@@');
-met(/(<meta property="og:url" content=")[^"]*/, '<meta property="og:url" content="@@U@@'); met(/<meta property="og:image" content="[^"]*"/, '<meta property="og:image" content="@@I@@"'); met(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="@@U@@">@@HL@@@@LD@@');
+met(/(<meta property="og:url" content=")[^"]*/, '<meta property="og:url" content="@@U@@'); met(/<meta property="og:image" content="[^"]*"/, '<meta property="og:image" content="@@I@@"'); met('<meta property="og:type"', `<meta property="og:locale" content="${fr ? 'fr_FR' : 'en_US'}"><meta property="og:type"`); met(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="@@U@@">@@HL@@@@LD@@');
 
 /* Le texte de chaque page, lisible sans JavaScript. Le site le remplace par la même chose, en plus joli */
 const lien = (n, t) => `<a href="${PUB[n].p}">${E(t)}</a>`, dehors = (s) => (s[2] ? `<a href="${E(s[2])}" rel="noopener">${fr ? 'Aller sur ' : M.aller}${E(s[0])}</a>` : '');
@@ -65,7 +67,7 @@ for (const [n, o] of Object.entries(PUB)) {
   const hl = X[n] && X[n].k === X[n].p && o.k === o.p, HL = hl ? [['fr', PF[n].p], ['en', PE[n].p], ['x-default', PE[n].p]].map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE + p}">`).join('') : '';
   const v = n === 'accueil' ? vue.accueil() : VERS[n] ? vue.version(n) : o.c ? vue.comparer(n) : o.s ? vue.site(n) : vue[n]();
   const FA = n === 'accueil' ? '' : o.c ? fil(['accueil', 'Mezusky'], [g[0], g[1]], [n, o.h]) : x?.c ? fil(['accueil', 'Mezusky'], [g[0], g[1]], [n, x.s[0]]) : x ? fil(['accueil', 'Mezusky'], ['mezusky', fr ? 'Mes créations' : M.creations], [n, x.s[0]]) : fil(['accueil', 'Mezusky'], [n, o.t.split(DP)[0]]);
-  const F = { T: E(o.t), D: E(o.d), U: SITE + o.k, I: x ? `${SITE}/img/${o.s}.webp` : `${SITE}/img/partage2.jpg?v=3`, LD: FA, HL, VUE: `<div class="w">${v}</div>` };
+  const F = { T: E(o.t), D: E(o.d), U: SITE + o.k, I: x ? `${SITE}/img/${o.s}.webp` : `${SITE}/img/partage-${L}.jpg?v=4`, LD: FA, HL, VUE: `<div class="w">${v}</div>` };
   let p = H.replace(/@@([A-Z]+)@@/g, (_, k) => F[k]);
   if (n !== 'accueil' || !fr) p = p.replace(/<script type="application\/ld\+json">\{"@context": "https:\/\/schema\.org", "@type": "WebSite"[\s\S]*?<\/script>/, '');
   if (o.p !== '/') mkdirSync(D + o.p, { recursive: true });
