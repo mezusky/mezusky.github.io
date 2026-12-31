@@ -3,6 +3,8 @@
 import { readFileSync as lis, writeFileSync as ecris, rmSync, mkdirSync, readdirSync, cpSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import * as EN from './en.mjs';
+import { TXT, MOTS, CODE } from './en-espace.mjs';
+import { traduit } from './traduit.mjs';
 
 const D = 'dist', SITE = 'https://mezusky.com', PAS = new Set([D, '.git', '.github', '.gitignore', '.assetsignore', 'wrangler.jsonc', 'README.md', 'node_modules', '.wrangler', 'serveur', 'test', 'sitemap.xml']);
 rmSync(D, { recursive: true, force: true }); mkdirSync(D);
@@ -35,6 +37,7 @@ let H = lis('index.html', 'utf8'); if (!fr) for (const [x, y] of EN.PAGE) { if (
 H = H.replace(/<style>([\s\S]*?)<\/style>\n?/g, (_, t) => (css.push(t), ''));
 H = H.replace(/<script>([\s\S]*?)<\/script>/g, (_, t) => (js.push(t), js.length === 1 ? '@@JS@@' : ''));
 let JS = js.map((t) => t.trim()).join('\n;\n'); if (!fr) for (const [x, y] of EN.DICO) { if (!JS.includes(x)) console.warn('Texte introuvable (code) :', x.slice(0, 90)); JS = JS.replaceAll(x, y); }
+if (!fr) { const debut = '/* ---------- Mon espace : tout est gardé'; if (!JS.includes(debut)) throw new Error('Début de « Mon espace » introuvable'); for (const [x, y] of CODE) { if (!JS.includes(x)) console.warn('Texte introuvable (espace) :', x.slice(0, 90)); JS = JS.replaceAll(x, y); } const t = traduit(JS, TXT, MOTS); if (process.env.RESTE) ecris('/tmp/reste.json', JSON.stringify([...t.reste])); for (const k of Object.keys(TXT)) if (!t.vus.has(k)) console.warn('Traduction inutilisée :', k.slice(0, 90)); JS = t.JS.replace(debut, () => lis('serveur/en-direct.js', 'utf8').replace('@@MOTS@@', () => JSON.stringify(MOTS)).replace('@@V@@', h8(lis('objets/en.json'))) + debut); }
 const CSS = css.join('\n'), fc = `app-${h8(CSS)}.css`, fj = `app-${fr ? '' : 'en-'}${h8(JS)}.js`;
 mkdirSync(`${D}/app`, { recursive: true }); ecris(`${D}/app/${fc}`, CSS); ecris(`${D}/app/${fj}`, JS);
 const cf = fr ? 'contenu.js' : 'contenu.en.js', af = fr ? 'adresses.js' : 'adresses.en.js'; if (!fr) ecris(`${D}/${cf}`, ctEN);
