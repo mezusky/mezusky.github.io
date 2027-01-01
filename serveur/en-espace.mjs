@@ -2,6 +2,7 @@
    TXT : textes entiers ou morceaux de phrases, remplacés dans le code à la mise en ligne (texte français -> anglais).
    MOTS : mots qui servent aussi de clés dans le code. On ne les touche pas, ils sont traduits au moment de l'affichage. */
 export const TXT = {
+  'Tu gagnes': 'You earn', 'par perso': 'per character', 'en tout': 'in total', 'Les mieux payés': 'Best paid',
   "Tu choisis": "Up to you",
   "Ton héros": "Your hero",
   "Sur cette maquette, la connexion est éteinte. Elle marchera sur le vrai site.": "Logging in is off on this preview. It works on the real site.",
